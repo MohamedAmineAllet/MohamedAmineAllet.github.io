@@ -363,6 +363,7 @@ html[data-theme="light"] .logo-light-only { display: block; }
 .skill-block-head { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
 .skill-glyph      { width: 22px; height: 22px; flex-shrink: 0; }
 .skill-block h3   { font-size: 16px; font-weight: 500; }
+.skill-subhead    { font-size: 13px; font-weight: 500; color: var(--text-muted); margin: 26px 0 14px; padding-top: 20px; border-top: 1px solid var(--line); }
 
 .tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
 

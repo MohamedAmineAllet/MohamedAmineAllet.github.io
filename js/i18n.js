@@ -35,6 +35,20 @@ const I18n = (() => {
       if (t[key] !== undefined) el.innerHTML = t[key];
     });
 
+    // Links that change with the language (e.g. CV file)
+    document.querySelectorAll("[data-i18n-href]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-href");
+      if (t[key] !== undefined) el.setAttribute("href", t[key]);
+    });
+
+    // Text alternatives (images, control groups)
+    [["alt", "alt"], ["label", "aria-label"]].forEach(([name, attr]) => {
+      document.querySelectorAll(`[data-i18n-${name}]`).forEach((el) => {
+        const key = el.getAttribute(`data-i18n-${name}`);
+        if (t[key] !== undefined) el.setAttribute(attr, t[key]);
+      });
+    });
+
     // Update toggle label to show the OTHER available language
     const btn = document.getElementById("lang-toggle");
     if (btn) btn.textContent = lang === "fr" ? "EN" : "FR";

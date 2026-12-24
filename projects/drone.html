@@ -31,8 +31,42 @@ h1,h2,h3{font-family:var(--fd);font-weight:600;letter-spacing:-.01em}
 
 /* HERO */
 .proj-hero{min-height:100vh;display:flex;align-items:center;position:relative;padding-top:80px;overflow:hidden}
-#proj-canvas{position:absolute;inset:0;z-index:0;opacity:.9}
-.proj-hero-content{position:relative;z-index:2;max-width:680px}
+.stage{position:absolute;top:57px;bottom:0;right:0;width:58%;z-index:1;--pw:220px;--px:32px;--pb:104px}
+.stage.live{--pw:300px}
+#proj-canvas{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
+.cam-panel,.cam-video{position:absolute;right:var(--px);bottom:var(--pb);width:var(--pw);height:calc(var(--pw)*.75);border-radius:6px;pointer-events:none}
+.cam-panel{border:1px solid var(--line-strong)}
+.live .cam-panel{border-color:var(--accent)}
+.cam-video{object-fit:cover;transform:scaleX(-1);filter:brightness(.72);visibility:hidden}
+.live .cam-video{visibility:visible}
+.cam-panel i{position:absolute;border:0 dashed var(--line-strong)}
+.zone-x{inset:0 20%;border-width:0 1px!important}
+.zone-y{inset:20% 0;border-width:1px 0!important}
+.cam-ctl{position:absolute;right:var(--px);bottom:24px;width:max(var(--pw),220px)}
+.cam-btn{width:100%;font-family:var(--fm);font-size:12px;padding:11px 10px;border-radius:4px;border:1px solid var(--accent);background:rgba(5,9,18,.85);color:var(--accent);cursor:pointer;transition:background .2s,color .2s}
+.cam-btn:hover,.cam-btn:focus-visible{background:var(--accent);color:var(--bg)}
+.cam-note{font-size:11px;line-height:1.35;min-height:30px;margin-top:6px;color:var(--text-muted);text-shadow:0 0 6px var(--bg)}
+.hud{position:absolute;right:calc(var(--px) + var(--pw) + 14px);bottom:var(--pb);display:flex;flex-direction:column;align-items:flex-end;text-align:right;pointer-events:none;padding:8px 10px;border-radius:6px;background:rgba(5,9,18,.72)}
+.hud-lbl,.hud-axes,.hud-hint{font-family:var(--fm);font-size:11px;color:var(--text-muted)}
+.hud-cmd{font-family:var(--fd);font-size:22px;line-height:1.35;color:var(--text)}
+.hud-axes{white-space:pre;color:var(--accent)}
+.hud-hint{position:absolute;right:calc(var(--px) + 220px + 14px);bottom:68px;padding:3px 6px;border-radius:4px;background:rgba(5,9,18,.72);pointer-events:none}
+.live .hud-hint{display:none}
+@media(max-width:1200px){.hud{right:var(--px);bottom:calc(var(--pb) + var(--pw)*.75 + 10px)}.hud-hint{display:none}}
+@media(max-width:860px){
+  .proj-hero{flex-direction:column;align-items:stretch;padding-top:110px}
+  .stage{position:relative;order:2;top:auto;width:100%;height:540px;margin-top:20px;--pw:140px;--px:20px}
+  .stage.live{--pw:200px}
+  #proj-canvas{-webkit-mask-image:none;mask-image:none}
+  .cam-ctl{left:20px;width:auto}
+  .hud{right:auto;left:10px;bottom:var(--pb);align-items:flex-start;text-align:left}
+  .live .hud{bottom:calc(var(--pb) + var(--pw)*.75 + 8px)}
+}
+@media(hover:none){.hud-hint{display:none}}
+.proj-hero>.wrap{width:100%}
+.proj-hero>.wrap{position:relative;z-index:2;pointer-events:none}
+.proj-hero>.wrap a{pointer-events:auto}
+.proj-hero-content{max-width:680px}
 .proj-eyebrow{font-family:var(--fm);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:10px;margin-bottom:18px}
 .proj-eyebrow::before{content:'';width:16px;height:1px;background:var(--accent)}
 .proj-title{font-size:clamp(36px,6vw,68px);line-height:1.0;margin-bottom:20px}
@@ -72,29 +106,118 @@ h2.sec-t{font-size:clamp(22px,3.5vw,34px);margin-bottom:32px}
 .info-lbl{font-family:var(--fm);font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);margin-bottom:6px}
 .info-val{font-family:var(--fd);font-size:14px;color:var(--text)}
 
-/* CONTRIB */
-.contrib-list{list-style:none}
-.contrib-list li{display:flex;gap:16px;align-items:flex-start;padding:20px 0;border-bottom:1px solid var(--line)}
-.contrib-list li:last-child{border-bottom:none}
-.c-num{font-family:var(--fm);font-size:11px;color:var(--accent);opacity:.55;min-width:26px;padding-top:3px}
-.c-text{font-size:15px;color:var(--text-muted);line-height:1.65}
-.c-text strong{color:var(--text)}
-
 /* STACK */
 .stack-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
 .stack-card{background:var(--bg-panel);border:1px solid var(--line);border-radius:5px;padding:14px 16px;display:flex;align-items:center;gap:10px;transition:border-color .2s,transform .2s}
 .stack-card:hover{border-color:var(--accent);transform:translateY(-2px)}
 .stack-icon{width:26px;height:26px;object-fit:contain;flex-shrink:0}
+.stack-icon.on-light{background:#fff;border-radius:4px;padding:2px}
 .stack-name{font-family:var(--fm);font-size:12px;color:var(--text)}
 
-/* SCREENSHOT */
-.img-placeholder{background:var(--bg-panel);border:1px dashed var(--line-strong);border-radius:8px;height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
-.img-placeholder p{font-family:var(--fm);font-size:11px;color:var(--text-muted);opacity:.6}
+/* TROIS SECTIONS : SOFTWARE / HARDWARE / LIAISON */
+.proj-title b{font-weight:inherit}
+.sec-intro{font-size:16px;color:var(--text-muted);max-width:640px;margin:-14px 0 32px}
+.sec-intro strong,.feat-card strong,.flow-step strong{color:var(--text)}
+.jumps,.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.jumps{margin-top:44px}
+.jump{background:var(--bg-panel);border:1px solid var(--line-strong);border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--text-muted)}
+.jump:hover,.jump:focus-visible{border-color:var(--accent)}
+.jump strong{font-family:var(--fd);font-size:18px;color:var(--text)}
+.jump-n{font-family:var(--fm);font-size:11px;color:var(--accent)}
+.feat-card{background:var(--bg-panel);border:1px solid var(--line);border-radius:6px;padding:24px 22px}
+.feat-card h3{font-size:17px;margin-bottom:10px}
+.feat-card p{font-size:14px;color:var(--text-muted)}
+.sub-t{font-size:17px;margin:40px 0 14px}
+.gest-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gest{border-left:2px solid var(--accent);padding:6px 0 6px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:4px;font-size:13px;color:var(--text-muted)}
+.gest strong{font-family:var(--fd);font-size:16px;color:var(--text)}
+.sec-stack{margin-top:32px}
+.flow{list-style:none;max-width:720px}
+.flow-step{display:flex;gap:20px;position:relative;padding-bottom:28px}
+.flow-step:not(:last-child)::before{content:'';position:absolute;left:17px;top:36px;bottom:0;width:1px;background:var(--line-strong)}
+.flow-n{flex:0 0 36px;height:36px;border:1px solid var(--accent);border-radius:50%;display:grid;place-items:center;font-family:var(--fm);font-size:13px;color:var(--accent)}
+.flow-step h3{font-size:17px;margin:5px 0 4px}
+.flow-step p{font-size:14px;color:var(--text-muted)}
+@media(max-width:860px){.jumps,.feat-grid{grid-template-columns:1fr}.gest-grid{grid-template-columns:1fr 1fr}}
+
+/* ÉCRANS DE L'APPLICATION */
+.screens{display:grid;grid-template-columns:1fr 1.7fr;gap:16px;align-items:start}
+.build{display:grid;grid-template-columns:16fr 9fr;gap:16px;align-items:start}
+.sim-intro{margin-bottom:20px}
+.screen-img{position:relative;border:1px solid var(--line-strong);border-radius:6px;overflow:hidden}
+.screen-img img{display:block;width:100%;height:auto}
+.screen figcaption{display:flex;flex-direction:column;gap:2px;margin-top:10px;font-size:14px;color:var(--text-muted)}
+.screen figcaption strong{font-family:var(--fd);font-size:16px;color:var(--text)}
+.pin{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--bg);font-family:var(--fm);font-size:12px;font-weight:500}
+.screen-img .pin{position:absolute;transform:translate(-50%,-50%);box-shadow:0 0 0 2px var(--bg)}
+.ctrls{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;margin-top:20px}
+.ctrls li{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--text-muted)}
+.ctrls strong,.mt-intro strong{color:var(--text)}
+@media(max-width:860px){.screens,.ctrls,.build{grid-template-columns:1fr}}
+@media(max-width:520px){.screen-img .pin{width:18px;height:18px;font-size:10px}}
+
+/* PRÉDICTEUR MÉTÉO */
+#meteo{--real:#0284c7;--pred:#d97706}
+.mt-intro{font-size:15px;color:var(--text-muted);max-width:680px}
+.mt-stats{margin:24px 0}
+.mt-card{background:var(--bg-panel);border:1px solid var(--line);border-radius:6px;padding:20px;margin-bottom:12px}
+.mt-card h4{font-family:var(--fd);font-size:15px;font-weight:600}
+.mt-head{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.mt-range{display:flex;gap:6px}
+.mt-range button{font-family:var(--fm);font-size:12px;padding:7px 12px;border:1px solid var(--line-strong);border-radius:4px;background:none;color:var(--text-muted);cursor:pointer}
+.mt-range button:hover{color:var(--text)}
+.mt-range button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.mt-legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin:12px 0 6px;font-size:13px;color:var(--text-muted)}
+.mt-legend>span{display:flex;align-items:center;gap:8px}
+.mt-legend i,.mt-tip i{display:inline-block;width:16px;height:2px;flex:none}
+i.mt-real{background:var(--real)}i.mt-pred{background:var(--pred)}
+.mt-plot{position:relative;height:300px;touch-action:pan-y;border-radius:4px}
+.mt-plot svg{display:block;position:absolute;inset:0}
+.mt-plot:focus-visible{outline:1px solid var(--accent);outline-offset:4px}
+.mt-grid{stroke:rgba(106,159,192,.14)}.mt-zero{stroke:rgba(106,159,192,.4)}
+.mt-cross{stroke:var(--text-muted)}
+.mt-tick{font-family:var(--fm);font-size:11px;fill:var(--text-muted)}
+.mt-line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.mt-line.mt-real{stroke:var(--real)}.mt-line.mt-pred{stroke:var(--pred)}
+.mt-dot{stroke:var(--bg-panel);stroke-width:2}
+.mt-dot.mt-real{fill:var(--real)}.mt-dot.mt-pred{fill:var(--pred)}
+.mt-tip{position:absolute;top:8px;z-index:1;pointer-events:none;white-space:nowrap;background:var(--bg);border:1px solid var(--line-strong);border-radius:5px;padding:9px 12px;font-size:12px;color:var(--text-muted)}
+.mt-tip div{display:flex;align-items:center;gap:7px}
+.mt-tip strong{color:var(--text);font-size:13px}
+.mt-values{margin-top:10px;font-size:13px;color:var(--text-muted)}
+.mt-values summary{cursor:pointer;width:max-content}
+.mt-scroll{color-scheme:dark;max-height:260px;overflow:auto;margin-top:10px}
+.mt-scroll table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.mt-scroll th,.mt-scroll td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--line)}
+.mt-scroll th:first-child,.mt-scroll td:first-child{text-align:left}
+.mt-scroll th{position:sticky;top:0;background:var(--bg-panel);font-weight:500;color:var(--text)}
+.mt-sub{font-size:13px;color:var(--text-muted);margin:2px 0 14px}
+.err{display:grid;grid-template-columns:210px 1fr;gap:12px;align-items:center;padding:6px 0;font-size:13px;color:var(--text-muted)}
+.err-track{display:flex;align-items:center;gap:10px}
+.err-track i{height:18px;border-radius:0 4px 4px 0;background:#3d5a78}
+.err-best .err-track i{background:var(--real)}
+.err-track strong{color:var(--text);white-space:nowrap}
+.mt-src{font-size:12px;color:var(--text-muted);margin-top:12px}
+.mt-src a{color:var(--accent);text-decoration:underline}
+@media(max-width:620px){.mt-card{padding:16px 14px}.err{grid-template-columns:1fr;gap:4px}}
 
 /* FOOTER */
 footer{border-top:1px solid var(--line);padding:32px 0}
 .ft{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
 .ft-copy{font-family:var(--fm);font-size:11px;color:var(--text-muted)}
+.invader{background:none;border:0;padding:12px;line-height:0;color:var(--text-muted);opacity:.55;cursor:pointer;transition:opacity .2s,color .2s}
+.invader:hover,.invader:focus-visible{opacity:1;color:var(--accent)}
+#team{margin:auto;width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--accent);border-radius:8px;background:var(--bg-panel);color:var(--text)}
+#team::backdrop{background:rgba(5,9,18,.86)}
+.team-img{position:relative}
+.team-img img,.team-img canvas{display:block;width:100%;height:auto}
+.team-img canvas{position:absolute;inset:0;height:100%;image-rendering:pixelated}
+.team-img canvas[hidden]{display:none}
+.team-txt{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:18px 20px}
+.team-txt h2{font-size:20px}
+.team-txt p{font-size:14px;color:var(--text-muted)}
+.team-txt .btn{background:none}
+@media(prefers-reduced-motion:no-preference){.invader:hover svg{animation:hop .5s steps(2) infinite}@keyframes hop{50%{transform:translateY(-4px)}}}
 </style>
 </head>
 <body>
@@ -105,25 +228,39 @@ footer{border-top:1px solid var(--line);padding:32px 0}
 </nav>
 
 <section class="proj-hero">
-  <canvas id="proj-canvas"></canvas>
+  <div class="stage" id="drone-stage">
+    <video class="cam-video" muted playsinline aria-hidden="true"></video>
+    <canvas id="proj-canvas" aria-hidden="true"></canvas>
+    <div class="cam-panel" aria-hidden="true"><i class="zone-x"></i><i class="zone-y"></i></div>
+    <div class="hud" aria-hidden="true">
+      <span class="hud-lbl" data-i18n="dr_hud_lbl">Commande envoyée</span>
+      <strong class="hud-cmd"></strong>
+      <span class="hud-axes"></span>
+    </div>
+    <span class="hud-hint" aria-hidden="true" data-i18n="dr_hud_hint">Pilote avec la souris, clique pour une vrille</span>
+    <div class="cam-ctl" hidden>
+      <button type="button" class="cam-btn" data-i18n="dr_cam_start">Piloter avec ma caméra</button>
+      <p class="cam-note" role="status" data-i18n="dr_cam_private">Analysée sur ton appareil, jamais envoyée.</p>
+    </div>
+  </div>
   <div class="wrap">
     <div class="proj-hero-content">
-      <div class="proj-eyebrow">Projet académique · Computer Vision · IA</div>
-      <h1 class="proj-title">Drone piloté par<br><span>reconnaissance de gestes</span></h1>
-      <p class="proj-tagline">Système de contrôle de drone en temps réel par vision par ordinateur, avec prédiction météorologique par ML et interface graphique interactive.</p>
+      <div class="proj-eyebrow" data-i18n="dr_eyebrow">Projet d'intégration · Équipe de 4</div>
+      <h1 class="proj-title"><b data-i18n="dr_title_1">Drone piloté par</b><br><span data-i18n="dr_title_2">reconnaissance de gestes</span></h1>
+      <p class="proj-tagline" data-i18n="dr_tagline">Un drone quadrirotor qu'on pilote au joystick ou à la main, avec retour vidéo en direct et prédiction météo.</p>
       <div class="proj-meta">
-        <span class="meta-tag hi">Software</span>
-        <span class="meta-tag">Fév. — Mai 2025</span>
-        <span class="meta-tag">Python · OpenCV · TensorFlow</span>
+        <span class="meta-tag hi" data-i18n="dr_role">Membre Software</span>
+        <span class="meta-tag" data-i18n="dr_dates">Fév. — Mai 2025</span>
+        <span class="meta-tag">Python · Kivy · OpenCV</span>
       </div>
       <div class="proj-cta">
-        <a href="https://github.com/MohamedAmineAllet/KAFFKA-ON-THE-MOON" class="btn btn-primary">GitHub (privé) →</a>
-        <a href="../index.html" class="btn btn-ghost">← Retour</a>
+        <a href="https://github.com/MohamedAmineAllet/KAFFKA-ON-THE-MOON" class="btn btn-primary">GitHub →</a>
+        <a class="btn btn-ghost" href="../index.html" data-i18n="dr_back">← Retour</a>
       </div>
       <div class="hero-stats">
-        <div class="hstat"><div class="hstat-val">85%</div><div class="hstat-lbl">Précision météo</div></div>
-        <div class="hstat"><div class="hstat-val">1 000+</div><div class="hstat-lbl">Datasets entraînement</div></div>
-        <div class="hstat"><div class="hstat-val">Temps réel</div><div class="hstat-lbl">Contrôle gestes</div></div>
+        <div class="hstat"><div class="hstat-val" data-i18n="dr_s1_v">85 %</div><div class="hstat-lbl" data-i18n="dr_s1_l">Précision météo</div></div>
+        <div class="hstat"><div class="hstat-val" data-i18n="dr_s2_v">1 000+</div><div class="hstat-lbl" data-i18n="dr_s2_l">Ensembles de données</div></div>
+        <div class="hstat"><div class="hstat-val" data-i18n="dr_s3_v">Temps réel</div><div class="hstat-lbl" data-i18n="dr_s3_l">Contrôle par gestes</div></div>
       </div>
     </div>
   </div>
@@ -131,121 +268,183 @@ footer{border-top:1px solid var(--line);padding:32px 0}
 
 <section class="sec" id="overview">
   <div class="wrap">
-    <div class="sec-ey reveal">Aperçu</div>
-    <h2 class="sec-t reveal">Le projet</h2>
+    <div class="sec-ey reveal" data-i18n="dr_ov_ey">Aperçu</div>
+    <h2 class="sec-t reveal" data-i18n="dr_ov_title">Le projet</h2>
     <div class="ov-grid">
       <div class="ov-text reveal d1">
-        <p>Ce projet combine <strong>vision par ordinateur</strong> et <strong>apprentissage automatique</strong> pour créer un système de contrôle de drone entièrement basé sur les gestes de la main. La caméra capture les mouvements en temps réel, OpenCV les interprète, et les traduit en commandes de vol.</p>
-        <p>Un second module de <strong>prédiction météorologique</strong> a été développé à partir de plus de 1 000 ensembles de données historiques, atteignant une précision de 85%. Ce module permet de déterminer les conditions optimales de vol.</p>
-        <p>Une <strong>interface graphique interactive</strong> (GUI) centralise le contrôle en temps réel du système, offrant une expérience fluide et réactive à l'opérateur.</p>
+        <p data-i18n-html="dr_ov_p1"><strong>KAFFKA on the Moon</strong> est un drone quadrirotor conçu en équipe de 4. On le pilote avec un joystick à l'écran ou avec des <strong>gestes de la main</strong> captés par la caméra de l'ordinateur.</p>
+        <p data-i18n-html="dr_ov_p2">Le projet réunit trois parties : une application qui comprend le pilote, un drone qui vole et filme, et une <strong>liaison en temps réel</strong> entre les deux.</p>
       </div>
       <div class="reveal d2">
-        <div class="info-card"><div class="info-lbl">Rôle</div><div class="info-val">Membre Software</div></div>
-        <div class="info-card"><div class="info-lbl">Durée</div><div class="info-val">Fév. — Mai 2025 (4 mois)</div></div>
-        <div class="info-card"><div class="info-lbl">Domaine</div><div class="info-val">Computer Vision · ML · Robotique</div></div>
-        <div class="info-card"><div class="info-lbl">Type</div><div class="info-val">Projet académique</div></div>
+        <div class="info-card"><div class="info-lbl" data-i18n="dr_i1_l">Rôle</div><div class="info-val" data-i18n="dr_i1_v">Développeur logiciel</div></div>
+        <div class="info-card"><div class="info-lbl" data-i18n="dr_i2_l">Durée</div><div class="info-val" data-i18n="dr_i2_v">Fév. — Mai 2025 (4 mois)</div></div>
+        <div class="info-card"><div class="info-lbl" data-i18n="dr_i3_l">Type</div><div class="info-val" data-i18n="dr_i3_v">Projet d'intégration en sciences informatiques</div></div>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="sec">
-  <div class="wrap">
-    <div class="sec-ey reveal">Aperçu visuel</div>
-    <h2 class="sec-t reveal">Captures d'écran</h2>
-    <div class="img-placeholder reveal d1">
-      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" opacity=".3"><circle cx="12" cy="12" r="9" stroke="#38bdf8" stroke-width="1.2"/><circle cx="12" cy="12" r="3" stroke="#38bdf8" stroke-width="1.2"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2" stroke="#38bdf8" stroke-width="1.2" stroke-linecap="round"/></svg>
-      <p>Captures d'écran à ajouter</p>
+    <div class="jumps">
+      <a class="jump reveal" href="#software"><span class="jump-n">01</span><strong data-i18n="dr_jump_software_t">Software</strong><span data-i18n="dr_jump_software_p">Gestes, interface et météo</span></a>
+      <a class="jump reveal" href="#hardware"><span class="jump-n">02</span><strong data-i18n="dr_jump_hardware_t">Hardware</strong><span data-i18n="dr_jump_hardware_p">Le drone et ses composants</span></a>
+      <a class="jump reveal" href="#link"><span class="jump-n">03</span><strong data-i18n="dr_jump_link_t">Liaison</strong><span data-i18n="dr_jump_link_p">Du geste au mouvement</span></a>
     </div>
   </div>
 </section>
 
-<section class="sec" id="contributions">
+<section class="sec" id="software">
   <div class="wrap">
-    <div class="sec-ey reveal">Contributions</div>
-    <h2 class="sec-t reveal">Ce que j'ai construit</h2>
-    <ul class="contrib-list">
-      <li class="reveal d1"><span class="c-num">01</span><span class="c-text"><strong>Système de reconnaissance de gestes</strong> — Conception et implémentation du pipeline de vision par ordinateur avec OpenCV pour détecter et interpréter les gestes de la main en temps réel et les traduire en commandes de vol.</span></li>
-      <li class="reveal d2"><span class="c-num">02</span><span class="c-text"><strong>Module de prédiction météo (ML)</strong> — Développement et optimisation d'un modèle d'apprentissage automatique entraîné sur 1 000+ datasets historiques, atteignant 85% de précision pour déterminer les conditions de vol optimales.</span></li>
-      <li class="reveal d3"><span class="c-num">03</span><span class="c-text"><strong>Interface graphique (GUI)</strong> — Conception d'une interface interactive permettant le contrôle et la supervision du système en temps réel, avec affichage des données de vol et des prédictions météo.</span></li>
-    </ul>
-  </div>
-</section>
-
-<section class="sec" id="stack">
-  <div class="wrap">
-    <div class="sec-ey reveal">Technologies</div>
-    <h2 class="sec-t reveal">Stack technique</h2>
-    <div class="stack-grid reveal d1">
+    <div class="sec-ey reveal"><span>01</span> <span data-i18n="dr_software_ey">Software</span></div>
+    <h2 class="sec-t reveal" data-i18n="dr_software_title">Comprendre le pilote</h2>
+    <p class="sec-intro reveal" data-i18n-html="dr_software_intro">Une application <strong>Python</strong> lit les gestes, affiche la vidéo et envoie les commandes. C'est la partie sur laquelle j'ai travaillé.</p>
+    <div class="feat-grid">
+      <div class="feat-card reveal"><h3 data-i18n="dr_sw1_t">Reconnaissance de gestes</h3><p data-i18n-html="dr_sw1_p"><strong>MediaPipe</strong> repère les articulations de la main dans l'image captée par <strong>OpenCV</strong>. La position de la main et le nombre de doigts levés donnent la commande.</p></div>
+      <div class="feat-card reveal"><h3 data-i18n="dr_sw2_t">Interface de pilotage</h3><p data-i18n-html="dr_sw2_p">Une interface <strong>Kivy</strong> avec joystick, vidéo du drone, suivi de la main, et prise de photos et de vidéos avec galerie.</p></div>
+      <div class="feat-card reveal"><h3 data-i18n="dr_sw3_t">Prédiction météo</h3><p data-i18n-html="dr_sw3_p">Quatre versions du modèle dans <strong>Jupyter</strong>, de la régression Ridge à la forêt aléatoire, puis à <strong>NeuralProphet</strong>, à partir de données historiques.</p></div>
+    </div>
+    <h3 class="sub-t reveal" data-i18n="dr_sc_title">L'application</h3>
+    <div class="screens">
+      <figure class="screen reveal">
+        <div class="screen-img"><img src="../data/projects/images/drone/accueil.webp" width="1000" height="749" loading="lazy" data-i18n-alt="dr_sc1_alt" alt="Écran d'accueil : une main tendue vers la Lune dans un ciel étoilé"></div>
+        <figcaption><strong data-i18n="dr_sc1_t">Écran d'accueil</strong><span data-i18n="dr_sc1_p">Une main qui se tend vers la Lune. On clique sur la Lune pour entrer dans l'application.</span></figcaption>
+      </figure>
+      <figure class="screen reveal d1">
+        <div class="screen-img"><img src="../data/projects/images/drone/pilotage.webp" width="994" height="749" loading="lazy" data-i18n-alt="dr_sc2_alt" alt="Écran de pilotage : vidéo aérienne avec les boutons, le curseur d'altitude et le joystick"><span aria-hidden="true"><b class="pin" style="left:11.8%;top:44%">1</b><b class="pin" style="left:11.8%;top:55%">2</b><b class="pin" style="left:9.3%;top:75.7%">3</b><b class="pin" style="left:9.3%;top:86.2%">4</b><b class="pin" style="left:24.5%;top:80%">5</b><b class="pin" style="left:75.2%;top:66.6%">6</b><b class="pin" style="left:88%;top:81.5%">7</b></span></div>
+        <figcaption><strong data-i18n="dr_sc2_t">Écran de pilotage</strong><span data-i18n="dr_sc2_p">La vidéo occupe tout l'écran et les commandes sont posées par-dessus.</span></figcaption>
+      </figure>
+    </div>
+    <ol class="ctrls reveal">
+      <li><b class="pin">1</b><span data-i18n-html="dr_c1"><strong>Pilotage manuel</strong> : affiche ou cache les commandes</span></li>
+      <li><b class="pin">2</b><span data-i18n-html="dr_c2"><strong>Caméra</strong> : lance ou coupe la vidéo</span></li>
+      <li><b class="pin">3</b><span data-i18n-html="dr_c3"><strong>Main</strong> : active le pilotage par gestes</span></li>
+      <li><b class="pin">4</b><span data-i18n-html="dr_c4"><strong>Fusée</strong> : décollage et atterrissage, avec confirmation</span></li>
+      <li><b class="pin">5</b><span data-i18n-html="dr_c5"><strong>Curseur</strong> : monter ou descendre</span></li>
+      <li><b class="pin">6</b><span data-i18n-html="dr_c6"><strong>Joystick</strong> : avancer, reculer, gauche, droite</span></li>
+      <li><b class="pin">7</b><span data-i18n-html="dr_c7"><strong>Vidéo et photo</strong> : enregistre ce que voit la caméra</span></li>
+    </ol>
+    <h3 class="sub-t reveal" data-i18n="dr_g_title">Les gestes</h3>
+    <div class="gest-grid reveal">
+      <div class="gest"><span data-i18n="dr_g1_g">Main vers la gauche ou la droite</span><strong data-i18n="dr_g1_a">Gauche / droite</strong></div>
+      <div class="gest"><span data-i18n="dr_g2_g">Main vers le haut ou le bas</span><strong data-i18n="dr_g2_a">Monter / descendre</strong></div>
+      <div class="gest"><span data-i18n="dr_g3_g">2 doigts levés</span><strong data-i18n="dr_g3_a">Avancer</strong></div>
+      <div class="gest"><span data-i18n="dr_g4_g">3 doigts levés</span><strong data-i18n="dr_g4_a">Reculer</strong></div>
+    </div>
+    <div id="meteo">
+      <h3 class="sub-t reveal" data-i18n="dr_mt_title">Le prédicteur météo</h3>
+      <p class="mt-intro reveal" data-i18n-html="dr_mt_intro">Le modèle apprend sur <strong>55 ans de données météo de Montréal</strong> et prédit la température maximale du lendemain. Voici ses prédictions, comparées à ce qui s'est vraiment passé.</p>
+      <div class="hero-stats mt-stats reveal"><div class="hstat"><div class="hstat-val" data-i18n="dr_mt_s1_v">2,7 °C</div><div class="hstat-lbl" data-i18n="dr_mt_s1_l">Erreur moyenne</div></div><div class="hstat"><div class="hstat-val" data-i18n="dr_mt_s2_v">86 %</div><div class="hstat-lbl" data-i18n="dr_mt_s2_l">Des jours à 5 °C près ou mieux</div></div><div class="hstat"><div class="hstat-val" data-i18n="dr_mt_s3_v">16 000+</div><div class="hstat-lbl" data-i18n="dr_mt_s3_l">Jours testés, de 1980 à 2025</div></div></div>
+      <div class="mt-card reveal">
+        <div class="mt-head">
+          <h4 data-i18n="dr_mt_chart">Température maximale par jour</h4>
+          <div class="mt-range" role="group" data-i18n-label="dr_mt_period" aria-label="Période affichée"><button type="button" data-days="30" aria-pressed="false" data-i18n="dr_mt_30">1 mois</button><button type="button" data-days="90" aria-pressed="true" data-i18n="dr_mt_90">3 mois</button><button type="button" data-days="365" aria-pressed="false" data-i18n="dr_mt_365">1 an</button></div>
+        </div>
+        <div class="mt-legend"><span><i class="mt-real"></i><span data-i18n="dr_mt_real">Réelle</span></span><span><i class="mt-pred"></i><span data-i18n="dr_mt_pred">Prédite la veille</span></span></div>
+        <div class="mt-plot" tabindex="0" role="group"><div class="mt-tip" role="status" hidden></div></div>
+        <details class="mt-values">
+          <summary data-i18n="dr_mt_table">Voir les valeurs</summary>
+          <div class="mt-scroll" tabindex="0"><table><thead><tr><th data-i18n="dr_mt_date">Date</th><th data-i18n="dr_mt_real">Réelle</th><th data-i18n="dr_mt_pred">Prédite la veille</th><th data-i18n="dr_mt_gap">Écart</th></tr></thead><tbody></tbody></table></div>
+        </details>
+      </div>
+      <div class="mt-card reveal">
+        <h4 data-i18n="dr_mt_err">Erreur moyenne de la prédiction</h4>
+        <p class="mt-sub" data-i18n-html="dr_mt_err_p">Ajouter les moyennes des derniers jours et de la saison a réduit l'erreur.</p>
+        <div class="err"><span data-i18n="dr_mt_e1">Dire « comme aujourd'hui »</span><div class="err-track"><i style="width:84.3%"></i><strong data-i18n="dr_mt_v1">3,4 °C</strong></div></div>
+        <div class="err"><span data-i18n="dr_mt_e2">Ridge, données du jour</span><div class="err-track"><i style="width:71.7%"></i><strong data-i18n="dr_mt_v2">2,9 °C</strong></div></div>
+        <div class="err err-best"><span data-i18n="dr_mt_e3">Ridge, avec l'historique</span><div class="err-track"><i style="width:68.2%"></i><strong data-i18n="dr_mt_v3">2,7 °C</strong></div></div>
+      </div>
+      <p class="mt-src" data-i18n-html="dr_mt_src">Version 2 du modèle, recalculée avec le code et les données du projet. <a href="https://github.com/MohamedAmineAllet/KAFFKA-ON-THE-MOON/blob/HEAD/MachinesIntelligentes/Version2PredicteurMeteo.ipynb">Voir le notebook</a></p>
+    </div>
+    <div class="stack-grid sec-stack reveal">
       <div class="stack-card"><img class="stack-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python"><span class="stack-name">Python</span></div>
       <div class="stack-card"><img class="stack-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/opencv/opencv-original.svg" alt="OpenCV"><span class="stack-name">OpenCV</span></div>
-      <div class="stack-card"><img class="stack-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tensorflow/tensorflow-original.svg" alt="TensorFlow"><span class="stack-name">TensorFlow</span></div>
-      <div class="stack-card"><img class="stack-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/numpy/numpy-original.svg" alt="NumPy"><span class="stack-name">NumPy</span></div>
+      <div class="stack-card"><span class="stack-name">MediaPipe</span></div>
+      <div class="stack-card"><span class="stack-name">Kivy</span></div>
+      <div class="stack-card"><img class="stack-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jupyter/jupyter-original.svg" alt="Jupyter"><span class="stack-name">Jupyter</span></div>
       <div class="stack-card"><img class="stack-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pandas/pandas-original.svg" alt="Pandas"><span class="stack-name">Pandas</span></div>
-      <div class="stack-card"><img class="stack-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="Git"><span class="stack-name">Git</span></div>
+      <div class="stack-card"><img class="stack-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/numpy/numpy-original.svg" alt="NumPy"><span class="stack-name">NumPy</span></div>
+      <div class="stack-card"><img class="stack-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/scikitlearn/scikitlearn-original.svg" alt="scikit-learn"><span class="stack-name">scikit-learn</span></div>
+      <div class="stack-card"><span class="stack-name">NeuralProphet</span></div>
+      <div class="stack-card"><img class="stack-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/matplotlib/matplotlib-original.svg" alt="Matplotlib"><span class="stack-name">Matplotlib</span></div>
     </div>
   </div>
 </section>
 
-<footer><div class="wrap ft"><span class="ft-copy">© 2026 Mohamed-Amine Allet</span><a href="../index.html" class="btn btn-ghost">← Retour au portfolio</a></div></footer>
+<section class="sec" id="hardware">
+  <div class="wrap">
+    <div class="sec-ey reveal"><span>02</span> <span data-i18n="dr_hardware_ey">Hardware</span></div>
+    <h2 class="sec-t reveal" data-i18n="dr_hardware_title">Voler et filmer</h2>
+    <p class="sec-intro reveal" data-i18n-html="dr_hardware_intro">Un <strong>quadrirotor</strong> avec un ordinateur embarqué et une caméra.</p>
+    <figure class="screen reveal"><div class="screen-img"><img src="../data/projects/images/drone/drone-final.webp" width="1248" height="831" loading="lazy" data-i18n-alt="dr_hw_final_alt" alt="Illustration du drone complet : châssis noir en X, quatre anneaux blancs autour des hélices, Raspberry Pi et caméra"></div><figcaption><strong data-i18n="dr_hw_final_t">Le drone complet</strong><span data-i18n="dr_hw_final_p">Illustration d'après les pièces du projet.</span></figcaption></figure>
+    <h3 class="sub-t reveal" data-i18n="dr_hw_build">La fabrication</h3>
+    <div class="build">
+      <figure class="screen reveal"><div class="screen-img"><img src="../data/projects/images/drone/anneaux.webp" width="1024" height="768" loading="lazy" data-i18n-alt="dr_hw_b1_alt" alt="Pièce blanche à quatre anneaux posée sur une perceuse à colonne"></div><figcaption><strong data-i18n="dr_hw_b1_t">La protection des hélices</strong><span data-i18n="dr_hw_b1_p">Les quatre anneaux blancs, à l'atelier, au moment du perçage.</span></figcaption></figure>
+      <figure class="screen reveal d1"><div class="screen-img"><img src="../data/projects/images/drone/montage.webp" width="768" height="1024" loading="lazy" data-i18n-alt="dr_hw_b2_alt" alt="Châssis noir en X avec quatre moteurs et leur contrôleur, vu de dessus"></div><figcaption><strong data-i18n="dr_hw_b2_t">Le montage</strong><span data-i18n="dr_hw_b2_p">Le châssis en X avec ses quatre moteurs, soudés au contrôleur central.</span></figcaption></figure>
+    </div>
+    <h3 class="sub-t reveal" data-i18n="dr_hw_parts">Les composants</h3>
+    <div class="feat-grid">
+      <div class="feat-card reveal"><h3 data-i18n="dr_hw4_t">Châssis sur mesure</h3><p data-i18n-html="dr_hw4_p">Un châssis en X <strong>dessiné en 3D</strong>, avec des bras ajourés pour l'alléger.</p></div>
+      <div class="feat-card reveal"><h3 data-i18n="dr_hw5_t">4 moteurs RS2205</h3><p data-i18n-html="dr_hw5_p">Des moteurs sans balais de <strong>2 300 KV</strong>, un au bout de chaque bras.</p></div>
+      <div class="feat-card reveal"><h3 data-i18n="dr_hw6_t">Contrôleur SpeedyBee 55A</h3><p data-i18n-html="dr_hw6_p">Une seule carte <strong>4-en-1</strong> règle la vitesse des quatre moteurs.</p></div>
+      <div class="feat-card reveal"><h3 data-i18n="dr_hw1_t">Raspberry Pi</h3><p data-i18n-html="dr_hw1_p">L'ordinateur embarqué du drone. Il reçoit les commandes de l'application par le réseau.</p></div>
+      <div class="feat-card reveal"><h3 data-i18n="dr_hw2_t">Caméra IMX219</h3><p data-i18n-html="dr_hw2_p">Fixée sur le drone, elle filme le vol. Sa vidéo s'affiche en direct dans l'application.</p></div>
+      <div class="feat-card reveal"><h3 data-i18n="dr_hw3_t">Autopilote ArduPilot</h3><p data-i18n-html="dr_hw3_p">Il gère les modes de vol : décollage, vol guidé, maintien de position et atterrissage.</p></div>
+    </div>
+    <h3 class="sub-t reveal" data-i18n="dr_sim_title">Tester avant de voler</h3>
+    <p class="mt-intro sim-intro reveal" data-i18n="dr_sim_p">Avant de toucher au vrai drone, on a essayé chaque direction sur un drone virtuel.</p>
+    <ol class="flow">
+      <li class="flow-step reveal"><span class="flow-n">1</span><div><h3 data-i18n="dr_sim1_t">ArduPilot SITL</h3><p data-i18n="dr_sim1_p">Il simule le drone et son autopilote sur l'ordinateur.</p></div></li>
+      <li class="flow-step reveal"><span class="flow-n">2</span><div><h3 data-i18n="dr_sim2_t">Notre code</h3><p data-i18n="dr_sim2_p">Il envoie les mêmes commandes : avancer, reculer, gauche, droite, monter, descendre.</p></div></li>
+      <li class="flow-step reveal"><span class="flow-n">3</span><div><h3 data-i18n="dr_sim3_t">Mission Planner</h3><p data-i18n="dr_sim3_p">Il montre le drone virtuel sur une carte, pour vérifier que la direction est la bonne.</p></div></li>
+    </ol>
+    <div class="stack-grid sec-stack reveal">
+      <div class="stack-card"><img class="stack-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/raspberrypi/raspberrypi-original.svg" alt="Raspberry Pi"><span class="stack-name">Raspberry Pi</span></div>
+      <div class="stack-card"><img class="stack-icon" src="https://cdn.simpleicons.org/sony/e0f2fe" alt="" loading="lazy"><span class="stack-name">IMX219</span></div>
+      <div class="stack-card"><img class="stack-icon" src="https://ardupilot.org/icon.png" alt="" loading="lazy"><span class="stack-name">ArduPilot</span></div>
+      <div class="stack-card"><img class="stack-icon" src="https://ardupilot.org/icon.png" alt="" loading="lazy"><span class="stack-name">SITL</span></div>
+      <div class="stack-card"><img class="stack-icon" src="https://cdn.jsdelivr.net/gh/ArduPilot/MissionPlanner@master/mpdesktop150.png" alt="" loading="lazy"><span class="stack-name">Mission Planner</span></div>
+      <div class="stack-card"><svg class="stack-icon" viewBox="0 0 26 26" fill="none" stroke="#e0f2fe" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="13" cy="13" r="11" stroke="#ef4444"/><circle cx="13" cy="13" r="8.6"/><circle cx="13" cy="13" r="2.4" fill="#e0f2fe"/><path d="M13 7v2M13 17v2M7.8 10l1.7 1M16.5 15l1.7 1M7.8 16l1.7-1M16.5 11l1.7-1"/></svg><span class="stack-name">RS2205</span></div>
+      <div class="stack-card"><img class="stack-icon on-light" src="https://cdn11.bigcommerce.com/s-fhxxhuiq8q/product_images/speedybee.png" alt="" loading="lazy"><span class="stack-name">SpeedyBee 55A</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="link">
+  <div class="wrap">
+    <div class="sec-ey reveal"><span>03</span> <span data-i18n="dr_link_ey">Liaison Software ↔ Hardware</span></div>
+    <h2 class="sec-t reveal" data-i18n="dr_link_title">Du geste au mouvement</h2>
+    <p class="sec-intro reveal" data-i18n-html="dr_link_intro">Comment un geste devient un déplacement du drone, et comment l'image revient au pilote.</p>
+    <ol class="flow">
+      <li class="flow-step reveal"><span class="flow-n">1</span><div><h3 data-i18n="dr_l1_t">Geste ou joystick</h3><p data-i18n-html="dr_l1_p">L'application traduit l'action du pilote en valeurs entre −1 et 1 pour chaque axe.</p></div></li>
+      <li class="flow-step reveal"><span class="flow-n">2</span><div><h3 data-i18n="dr_l2_t">Envoi par socket TCP</h3><p data-i18n-html="dr_l2_p">Un serveur dans son propre <strong>thread</strong> envoie ces valeurs environ 20 fois par seconde, sans bloquer l'interface.</p></div></li>
+      <li class="flow-step reveal"><span class="flow-n">3</span><div><h3 data-i18n="dr_l3_t">Conversion en vitesse</h3><p data-i18n-html="dr_l3_p">Un client Python reçoit les valeurs et les convertit en vitesses avec <strong>DroneKit</strong>.</p></div></li>
+      <li class="flow-step reveal"><span class="flow-n">4</span><div><h3 data-i18n="dr_l4_t">Ordre de vol MAVLink</h3><p data-i18n-html="dr_l4_p">Les vitesses partent vers <strong>ArduPilot</strong> par le protocole MAVLink. Si la connexion se ferme, le drone passe en maintien de position.</p></div></li>
+      <li class="flow-step reveal"><span class="flow-n">5</span><div><h3 data-i18n="dr_l5_t">Retour vidéo par UDP</h3><p data-i18n-html="dr_l5_p">L'image de la caméra revient à l'application, qui l'affiche avec OpenCV et Kivy.</p></div></li>
+    </ol>
+    <div class="stack-grid sec-stack reveal">
+      <div class="stack-card"><span class="stack-name">Socket TCP</span></div>
+      <div class="stack-card"><span class="stack-name">UDP</span></div>
+      <div class="stack-card"><span class="stack-name">DroneKit</span></div>
+      <div class="stack-card"><span class="stack-name">MAVLink</span></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap ft"><span class="ft-copy">© 2026 Mohamed-Amine Allet</span><button type="button" class="invader" data-i18n-label="dr_team_open" aria-label="Un petit monstre se cache ici"><svg viewBox="0 0 10 8" width="25" height="20" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 0h1v1h-1zM7 0h1v1h-1zM3 1h1v1h-1zM6 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM0 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM0 6h1v1h-1zM2 6h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1z"/></svg></button><a class="btn btn-ghost" href="../index.html" data-i18n="dr_footer_back">← Retour au portfolio</a></div></footer>
+
+<dialog id="team" aria-labelledby="team-t">
+  <div class="team-img"><img data-src="../data/projects/images/drone/equipe.webp" width="1280" height="961" data-i18n-alt="dr_team_alt" alt="Les quatre membres de l'équipe devant un mur décoré de monstres en pixels"><canvas aria-hidden="true" hidden></canvas></div>
+  <form method="dialog" class="team-txt"><div><h2 id="team-t" data-i18n="dr_team_t">Tu as trouvé l'équipe !</h2><p data-i18n="dr_team_p">Les quatre personnes derrière KAFFKA on the Moon.</p></div><button class="btn btn-ghost" data-i18n="dr_team_close">Fermer</button></form>
+</dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../data/translations.js"></script>
+<script src="../js/i18n.js"></script>
 <script>
+I18n.init();
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-
-(function(){
-  const cv=document.getElementById('proj-canvas');
-  if(!cv||!(cv.getContext('webgl')||cv.getContext('experimental-webgl')))return;
-  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(50,cv.clientWidth/cv.clientHeight,.1,100);
-  cam.position.z=13;
-  const ren=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
-  ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.setSize(cv.clientWidth,cv.clientHeight);
-  scene.add(new THREE.AmbientLight(0xffffff,.4));
-  const d1=new THREE.DirectionalLight(0x38bdf8,1.2);d1.position.set(5,5,6);scene.add(d1);
-  const d2=new THREE.DirectionalLight(0x0ea5e9,.5);d2.position.set(-5,-3,4);scene.add(d2);
-
-  // Central drone-like wireframe octahedron
-  const drone=new THREE.Mesh(new THREE.OctahedronGeometry(1.4,0),new THREE.MeshStandardMaterial({color:0x38bdf8,wireframe:true,roughness:.3,metalness:.3,transparent:true,opacity:.85}));
-  scene.add(drone);
-
-  // Propeller rings (4 tori around the drone)
-  const propPositions=[[-1.8,0,0],[1.8,0,0],[0,0,-1.8],[0,0,1.8]];
-  const props=propPositions.map(p=>{
-    const ring=new THREE.Mesh(new THREE.TorusGeometry(.55,.04,8,32),new THREE.MeshStandardMaterial({color:0x7dd3fc,wireframe:false,transparent:true,opacity:.6}));
-    ring.position.set(...p);ring.rotation.x=Math.PI/2;scene.add(ring);return ring;
-  });
-
-  // Floating scan rings (radar circles)
-  const rings=[];
-  for(let i=0;i<4;i++){
-    const r=new THREE.Mesh(new THREE.TorusGeometry(2+i*1.2,.025,8,80),new THREE.MeshStandardMaterial({color:0x0ea5e9,transparent:true,opacity:.18-i*.03}));
-    r.rotation.x=Math.PI/2+i*.15;scene.add(r);rings.push(r);
-  }
-
-  // Radar sweep line
-  const sweepGeo=new THREE.PlaneGeometry(5,.015);
-  const sweepMat=new THREE.MeshBasicMaterial({color:0x38bdf8,transparent:true,opacity:.5,side:THREE.DoubleSide});
-  const sweep=new THREE.Mesh(sweepGeo,sweepMat);
-  sweep.rotation.x=Math.PI/2;sweep.position.set(2.5,0,0);
-  const sweepPivot=new THREE.Object3D();sweepPivot.add(sweep);scene.add(sweepPivot);
-
-  let mx=0,my=0,tx=0,ty=0;
-  window.addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
-  window.addEventListener('resize',()=>{cam.aspect=cv.clientWidth/cv.clientHeight;cam.updateProjectionMatrix();ren.setSize(cv.clientWidth,cv.clientHeight);});
-  const t0=Date.now();
-  (function loop(){
-    requestAnimationFrame(loop);const t=(Date.now()-t0)/1000;
-    tx+=(mx-tx)*.04;ty+=(my-ty)*.04;
-    drone.rotation.y+=.006;drone.rotation.x+=.003;
-    drone.position.y=Math.sin(t*.5)*.25;
-    props.forEach((p,i)=>{p.rotation.z+=.12*(i%2===0?1:-1);});
-    rings.forEach((r,i)=>{r.rotation.z+=.002*(i%2===0?1:-1);});
-    sweepPivot.rotation.y+=.025;
-    cam.position.x=tx*1.5;cam.position.y=-ty*1.0;
-    cam.lookAt(scene.position);ren.render(scene,cam);
-  })();
-})();
 </script>
+<script src="../js/drone-camera.js"></script>
+<script src="../js/drone-scene.js"></script>
+<script src="../data/drone-meteo.js"></script>
+<script src="../js/drone-meteo.js"></script>
+<script src="../js/drone-team.js"></script>
 </body>
 </html>
