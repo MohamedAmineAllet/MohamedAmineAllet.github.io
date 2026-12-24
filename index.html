@@ -60,6 +60,14 @@
       </div>
     </div>
   </div>
+  <!-- Forme en particules, animée par hero-scene.js -->
+  <div class="hero-stage" id="hero-stage" hidden>
+    <div class="hero-shapes" role="group" data-i18n-label="hero_shapes" aria-label="Forme affichée">
+      <button type="button" data-shape="network" data-i18n="hero_shape_ai">IA</button>
+      <button type="button" data-shape="drone" data-i18n="hero_shape_drone">Drone</button>
+      <button type="button" data-shape="data" data-i18n="hero_shape_data">Données</button>
+    </div>
+  </div>
   <div class="scroll-hint"><div class="line"></div>SCROLL</div>
 </section>
 
@@ -93,8 +101,8 @@
      ============================================================ -->
 <section id="skills">
 
-  <!-- Three.js rings background — absolutely positioned -->
-  <canvas id="skills-canvas"></canvas>
+  <!-- Three.js rings background — follows the screen along the section -->
+  <div class="skills-bg" aria-hidden="true"><canvas id="skills-canvas"></canvas></div>
 
   <div class="wrap">
     <div class="eyebrow reveal" data-i18n="skills_eyebrow">Boîte à outils</div>
@@ -439,6 +447,7 @@
 <script src="js/theme.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/reveal.js"></script>
+<script src="js/hero-scene.js"></script>
 <script src="js/scene.js"></script>
 <script src="js/scroll-fx.js"></script>
 <script src="js/cursor.js"></script>

@@ -199,18 +199,61 @@ nav {
 /* ── 7. HERO ───────────────────────────────────────────────── */
 
 .hero {
-  min-height:  100svh;
+  min-height:  calc(100svh - 68px); /* moins la barre de navigation */
   display:     flex;
   align-items: center;
   position:    relative;
-  padding-top: 90px;
+  padding-top: 24px;
   overflow:    hidden;
 }
 
 #hero-canvas {
   position: absolute; inset: 0;
+  width: 100%; height: 100%;
   z-index: 0;
-  opacity: 0.9;
+  /* fondu vers la section suivante, sans coupure nette */
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 130px), transparent);
+          mask-image: linear-gradient(#000 calc(100% - 130px), transparent);
+}
+
+.hero > .wrap { width: 100%; }
+
+/* Zone de la forme en particules : à droite, ou sous le texte sur mobile */
+.hero-stage {
+  position: absolute;
+  top: 0; bottom: 0; right: 0;
+  width: 50%;
+  z-index: 1;
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-user-select: none; user-select: none;
+}
+.hero-stage[hidden] { display: none; }
+.hero-stage:active  { cursor: grabbing; }
+.hero-shapes {
+  position: absolute;
+  bottom: 28px; left: 0; right: 0;
+  display: flex; justify-content: center; gap: 8px;
+}
+.hero-shapes button {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 9px 14px;
+  color: var(--text-muted);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+.hero-shapes button:hover { color: var(--text); }
+.hero-shapes button[aria-pressed="true"] { color: var(--teal); border-color: var(--line-strong); }
+
+@media (min-width: 1001px) { .hero-content { max-width: 600px; } }
+@media (max-width: 1000px) {
+  .hero       { flex-direction: column; justify-content: center; }
+  .hero-stage { position: relative; inset: auto; width: 100%; height: 400px; }
+  .hero-shapes { bottom: 14px; }
 }
 
 .hero-content {
@@ -356,7 +399,7 @@ html[data-theme="light"] .logo-light-only { display: block; }
 @media (max-width: 860px) { .skills-grid { grid-template-columns: 1fr; } }
 
 .skill-block {
-  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 70%, transparent); /* laisse voir les anneaux */
   padding:    36px 32px;
   transition: background 0.4s ease;
 }
@@ -453,19 +496,25 @@ footer p {
 /* ── 14. SKILLS ICON CARDS ─────────────────────────────────── */
 
 /* Canvas behind the skills section */
-#skills-canvas {
+#skills > .skills-bg {
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.18;
+}
+#skills-canvas {
+  position: sticky;
+  top: 0;
+  display: block;
+  width: 100%;
+  height: 100svh;
+  opacity: 0.45;
   transition: opacity 0.4s ease;
 }
-html[data-theme="light"] #skills-canvas { opacity: 0.10; }
+html[data-theme="light"] #skills-canvas { opacity: 0.40; }
 
-/* Skills section needs position:relative so canvas anchors to it */
 #skills { position: relative; }
-#skills > * { position: relative; z-index: 1; }
+#skills > :not(.skills-bg) { position: relative; z-index: 1; }
 
 /* Grid of icon cards */
 .skill-cards-grid {

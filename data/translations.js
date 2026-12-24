@@ -16,6 +16,10 @@ const TRANSLATIONS = {
 
     // hero
     hero_eyebrow:      "Étudiant en génie logiciel",
+    hero_shapes: "Forme affichée",
+    hero_shape_ai: "IA",
+    hero_shape_drone: "Drone",
+    hero_shape_data: "Données",
     hero_tagline:      "Je conçois des <strong>systèmes intelligents</strong> qui automatisent des tâches et prédisent des résultats, et je transforme des données brutes en <strong>information claire et exploitable</strong>.",
     hero_cta_projects: "Voir mes projets →",
     hero_cta_contact:  "Me contacter",
@@ -83,6 +87,10 @@ const TRANSLATIONS = {
     nav_xp:       "Parcours",
 
     hero_eyebrow:      "Software Engineering Student",
+    hero_shapes: "Shape shown",
+    hero_shape_ai: "AI",
+    hero_shape_drone: "Drone",
+    hero_shape_data: "Data",
     hero_tagline:      "I build <strong>intelligent systems</strong> that automate tasks and predict outcomes, and turn raw data into <strong>clear, usable information</strong>.",
     hero_cta_projects: "View my projects →",
     hero_cta_contact:  "Get in touch",
