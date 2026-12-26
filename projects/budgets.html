@@ -7,142 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#060f09;--bg-panel:#0c1a10;--bg-panel-2:#0f2215;
-  --text:#e8f5e9;--text-muted:#7a9b84;
-  --accent:#4ade80;--accent-dim:#22c55e;
-  --amber:#f2a93b;
-  --line:rgba(74,222,128,.10);--line-strong:rgba(74,222,128,.22);
-  --fd:'Space Grotesk',sans-serif;--fb:'Inter',sans-serif;--fm:'IBM Plex Mono',monospace
-}
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:var(--fb);line-height:1.6;overflow-x:hidden}
-::selection{background:var(--accent);color:var(--bg)}
-a{color:inherit;text-decoration:none}
-h1,h2,h3,h4{font-family:var(--fd);font-weight:600;letter-spacing:-.01em}
-.wrap{max-width:1060px;margin:0 auto;padding:0 32px}
-@media(max-width:720px){.wrap{padding:0 20px}}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.16,.84,.44,1),transform .7s cubic-bezier(.16,.84,.44,1)}
-.reveal.in{opacity:1;transform:translateY(0)}
-.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
-
-/* NAV */
-.back-nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);background:rgba(6,15,9,.8);border-bottom:1px solid var(--line);padding:16px 32px;display:flex;align-items:center;justify-content:space-between}
-.back-btn{font-family:var(--fm);font-size:12px;letter-spacing:.04em;color:var(--text-muted);display:flex;align-items:center;gap:8px;transition:color .2s}
-.back-btn:hover{color:var(--accent)}
-.back-btn::before{content:'←';font-size:14px}
-.nav-logo{font-family:var(--fm);font-size:13px;color:var(--text-muted)}
-.nav-logo span{color:var(--accent)}
-
-/* HERO */
-.proj-hero{min-height:100vh;display:flex;align-items:center;position:relative;padding-top:80px;overflow:hidden}
-#proj-canvas{position:absolute;inset:0;z-index:0;opacity:.8}
-.proj-hero-content{position:relative;z-index:2;max-width:720px}
-.proj-eyebrow{font-family:var(--fm);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:10px;margin-bottom:18px}
-.proj-eyebrow::before{content:'';width:16px;height:1px;background:var(--accent)}
-.proj-title{font-size:clamp(42px,7vw,80px);line-height:1.0;margin-bottom:20px}
-.proj-title span{color:var(--accent)}
-.proj-tagline{font-size:clamp(15px,1.8vw,17px);color:var(--text-muted);max-width:580px;margin-bottom:28px}
-.proj-meta{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:36px}
-.meta-tag{font-family:var(--fm);font-size:11px;letter-spacing:.04em;border:1px solid var(--line-strong);padding:5px 11px;border-radius:2px;color:var(--text-muted)}
-.meta-tag.hi{border-color:var(--accent);color:var(--accent)}
-.meta-tag.am{border-color:var(--amber);color:var(--amber)}
-.proj-cta{display:flex;gap:12px;flex-wrap:wrap}
-
-/* HERO STATS */
-.hero-stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:36px;padding-top:36px;border-top:1px solid var(--line)}
-.hstat .hstat-val{font-family:var(--fd);font-size:26px;font-weight:600;color:var(--accent)}
-.hstat .hstat-lbl{font-family:var(--fm);font-size:10px;color:var(--text-muted);margin-top:2px;letter-spacing:.06em;text-transform:uppercase}
-
-/* BUTTONS */
-.btn{font-family:var(--fm);font-size:12px;letter-spacing:.03em;padding:12px 22px;border-radius:2px;border:1px solid var(--line-strong);display:inline-flex;align-items:center;gap:7px;transition:all .25s;cursor:pointer}
-.btn-primary{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:500}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px -8px rgba(74,222,128,.45)}
-.btn-ghost{color:var(--text-muted)}
-.btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
-.btn-off{opacity:.38;pointer-events:none}
-
-/* SECTIONS */
-.sec{padding:96px 0;border-top:1px solid var(--line)}
-.sec-ey{font-family:var(--fm);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:9px;margin-bottom:13px}
-.sec-ey::before{content:'';width:13px;height:1px;background:var(--accent)}
-h2.sec-t{font-size:clamp(22px,3.5vw,34px);margin-bottom:32px}
-
-/* OVERVIEW GRID */
-.ov-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:52px;align-items:start}
-@media(max-width:860px){.ov-grid{grid-template-columns:1fr;gap:36px}}
-.ov-text p{font-size:15px;color:var(--text-muted);margin-bottom:16px;line-height:1.7}
-.ov-text p:last-child{margin-bottom:0}
-.ov-text strong{color:var(--text)}
-.info-card{background:var(--bg-panel);border:1px solid var(--line);border-radius:5px;padding:18px 20px;margin-bottom:10px;transition:border-color .2s}
-.info-card:last-child{margin-bottom:0}
-.info-card:hover{border-color:var(--line-strong)}
-.info-lbl{font-family:var(--fm);font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);margin-bottom:6px}
-.info-val{font-family:var(--fd);font-size:14px;color:var(--text)}
-
-/* FEATURE BLOCKS */
-.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-@media(max-width:800px){.feature-grid{grid-template-columns:1fr}}
-
-.feature-block{background:var(--bg-panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;transition:border-color .3s,transform .3s}
-.feature-block:hover{border-color:var(--accent);transform:translateY(-3px)}
-.feature-block.wide{grid-column:1/-1}
-
-.fb-img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;display:block;border-bottom:1px solid var(--line)}
-.fb-img.tall{aspect-ratio:3/4;object-position:top}
-.fb-body{padding:20px 22px}
-.fb-tag{font-family:var(--fm);font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:8px}
-.fb-title{font-size:16px;font-weight:500;margin-bottom:8px;color:var(--text)}
-.fb-desc{font-size:13px;color:var(--text-muted);line-height:1.65}
-.fb-tech{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.fb-chip{font-family:var(--fm);font-size:10px;color:var(--accent);border:1px solid rgba(74,222,128,.25);padding:3px 8px;border-radius:2px}
-
-/* TWO-COL screenshot layout */
-.sc-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
-@media(max-width:700px){.sc-pair{grid-template-columns:1fr}}
-.sc-img-wrap{border-radius:6px;overflow:hidden;border:1px solid var(--line)}
-.sc-img-wrap img{width:100%;display:block;object-fit:cover;object-position:top;transition:transform .4s ease}
-.sc-img-wrap:hover img{transform:scale(1.02)}
-.sc-caption{font-family:var(--fm);font-size:11px;color:var(--text-muted);text-align:center;margin-top:8px;letter-spacing:.04em}
-
-/* CONTRIB */
-.contrib-list{list-style:none}
-.contrib-list li{display:flex;gap:16px;align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--line)}
-.contrib-list li:last-child{border-bottom:none}
-.c-num{font-family:var(--fm);font-size:11px;color:var(--accent);opacity:.55;min-width:26px;padding-top:3px;flex-shrink:0}
-.c-body{}
-.c-title{font-size:15px;font-weight:500;color:var(--text);margin-bottom:4px}
-.c-text{font-size:14px;color:var(--text-muted);line-height:1.65}
-
-/* STACK */
-.stack-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
-.stack-card{background:var(--bg-panel);border:1px solid var(--line);border-radius:5px;padding:14px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;transition:border-color .2s,transform .2s}
-.stack-card:hover{border-color:var(--accent);transform:translateY(-2px)}
-.stack-icon{width:30px;height:30px;object-fit:contain;flex-shrink:0}
-.stack-name{font-family:var(--fm);font-size:11px;color:var(--text)}
-.stack-sub{font-family:var(--fm);font-size:10px;color:var(--text-muted);margin-top:-6px}
-.stack-fallback{width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-size:14px;border:1px solid var(--line-strong);border-radius:5px;color:var(--accent);font-family:var(--fm);font-weight:500;font-size:11px}
-
-/* ARCH */
-.arch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-@media(max-width:760px){.arch-grid{grid-template-columns:1fr}}
-.arch-card{background:var(--bg-panel);border:1px solid var(--line);border-radius:6px;padding:22px}
-.arch-icon{font-size:22px;margin-bottom:12px}
-.arch-title{font-size:14px;font-weight:500;color:var(--accent);margin-bottom:8px}
-.arch-desc{font-size:13px;color:var(--text-muted);line-height:1.6}
-
-/* SKILLS TAGS */
-.skills-tags{display:flex;flex-wrap:wrap;gap:9px}
-.skill-tag{font-family:var(--fm);font-size:12px;color:var(--text-muted);border:1px solid var(--line-strong);padding:7px 13px;border-radius:3px;transition:color .2s,border-color .2s,transform .2s}
-.skill-tag:hover{color:var(--accent);border-color:var(--accent);transform:translateY(-1px)}
-
-/* FOOTER */
-footer{border-top:1px solid var(--line);padding:32px 0}
-.ft{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
-.ft-copy{font-family:var(--fm);font-size:11px;color:var(--text-muted)}
-</style>
+<link rel="stylesheet" href="../css/project.css">
+<link rel="stylesheet" href="../css/projects/budgets.css">
 <link rel="stylesheet" href="../css/chatbot.css">
 </head>
 <body>
@@ -168,7 +34,7 @@ footer{border-top:1px solid var(--line);padding:32px 0}
       </div>
       <div class="proj-cta">
         <a href="#" class="btn btn-primary " data-i18n="proj_github">GitHub (privé)</a>
-        <a href="https://www.figma.com/design/JIbi7fGumdA4ONli6Sludk/Untitled?node-id=0-1&t=0UA4sR3d47sYJoE9-1" target="_blank" rel="noopener" class="btn btn-ghost" style="border-color:rgba(162,89,255,.4);color:#a259ff" data-i18n="proj_figma">Voir le Figma →</a>
+        <a href="https://www.figma.com/design/JIbi7fGumdA4ONli6Sludk/Untitled?node-id=0-1&t=0UA4sR3d47sYJoE9-1" target="_blank" rel="noopener" class="btn btn-ghost btn-figma" data-i18n="proj_figma">Voir le Figma →</a>
         <a href="../index.html" class="btn btn-ghost" data-i18n="proj_back_btn">← Retour</a>
       </div>
       <div class="hero-stats">
@@ -208,16 +74,16 @@ footer{border-top:1px solid var(--line);padding:32px 0}
   <div class="wrap">
     <div class="sec-ey reveal" data-i18n="landing_ey">Pages d'accueil</div>
     <h2 class="sec-t reveal" data-i18n="landing_title">Présentation de l'application</h2>
-    <p style="font-size:15px;color:var(--text-muted);max-width:680px;margin-bottom:32px" class="reveal d1" data-i18n-html="landing_desc">
-      La landing page présente BudgETS aux nouveaux visiteurs avec une section <strong style="color:var(--text)">"Pourquoi choisir BudgETS ?"</strong> qui explique les trois fonctionnalités clés. L'application inclut également une <strong style="color:var(--text)">page Éducation financière</strong> accessible depuis la navigation, qui offre des conseils pratiques sur la gestion des finances personnelles pour aider les utilisateurs à adopter de bonnes habitudes budgétaires.
+    <p class="sec-desc reveal d1" data-i18n-html="landing_desc">
+      La landing page présente BudgETS aux nouveaux visiteurs avec une section <strong>"Pourquoi choisir BudgETS ?"</strong> qui explique les trois fonctionnalités clés. L'application inclut également une <strong>page Éducation financière</strong> accessible depuis la navigation, qui offre des conseils pratiques sur la gestion des finances personnelles pour aider les utilisateurs à adopter de bonnes habitudes budgétaires.
     </p>
     <div class="sc-pair reveal d1">
       <div>
-        <div class="sc-img-wrap"><img src="../data/projects/images/BudgETS/PageAcceuil1.png" alt="Page d'accueil BudgETS - hero"></div>
+        <div class="sc-img-wrap"><img src="../data/projects/images/BudgETS/PageAcceuil1.png" data-i18n-alt="landing_alt_1" alt="Page d'accueil BudgETS - hero"></div>
         <div class="sc-caption" data-i18n="landing_caption_1">Page d'accueil — présentation de l'application + CTA</div>
       </div>
       <div>
-        <div class="sc-img-wrap"><img src="../data/projects/images/BudgETS/PageAcceuil2.png" alt="Page d'accueil BudgETS - fonctionnalités"></div>
+        <div class="sc-img-wrap"><img src="../data/projects/images/BudgETS/PageAcceuil2.png" data-i18n-alt="landing_alt_2" alt="Page d'accueil BudgETS - fonctionnalités"></div>
         <div class="sc-caption" data-i18n="landing_caption_2">Section fonctionnalités — enveloppes, objectifs, dépenses</div>
       </div>
     </div>
@@ -229,16 +95,16 @@ footer{border-top:1px solid var(--line);padding:32px 0}
   <div class="wrap">
     <div class="sec-ey reveal" data-i18n="auth_ey">Authentification</div>
     <h2 class="sec-t reveal" data-i18n="auth_title">Connexion & Inscription</h2>
-    <p style="font-size:15px;color:var(--text-muted);max-width:680px;margin-bottom:32px" class="reveal d1" data-i18n-html="auth_desc">
-      Le système d'authentification repose sur des <strong style="color:var(--text)">tokens JWT</strong>. À l'inscription, les informations de l'utilisateur sont envoyées via une requête POST à l'API NestJS, qui les stocke en MySQL après hachage du mot de passe. À la connexion, un token JWT signé est retourné et stocké côté client pour autoriser les requêtes suivantes. Un bouton <strong style="color:var(--text)">«&nbsp;Mot de passe oublié&nbsp;»</strong> permet de réinitialiser le mot de passe : l'utilisateur entre son courriel, et un <strong style="color:var(--text)">email de réinitialisation</strong> lui est automatiquement envoyé par le backend NestJS avec un lien sécurisé et temporaire.
+    <p class="sec-desc reveal d1" data-i18n-html="auth_desc">
+      Le système d'authentification repose sur des <strong>tokens JWT</strong>. À l'inscription, les informations de l'utilisateur sont envoyées via une requête POST à l'API NestJS, qui les stocke en MySQL après hachage du mot de passe. À la connexion, un token JWT signé est retourné et stocké côté client pour autoriser les requêtes suivantes. Un bouton <strong>«&nbsp;Mot de passe oublié&nbsp;»</strong> permet de réinitialiser le mot de passe : l'utilisateur entre son courriel, et un <strong>email de réinitialisation</strong> lui est automatiquement envoyé par le backend NestJS avec un lien sécurisé et temporaire.
     </p>
     <div class="sc-pair reveal d1">
       <div>
-        <div class="sc-img-wrap"><img src="../data/projects/images/BudgETS/PageConnexion.png" alt="Page de connexion"></div>
+        <div class="sc-img-wrap"><img src="../data/projects/images/BudgETS/PageConnexion.png" data-i18n-alt="auth_alt_1" alt="Page de connexion"></div>
         <div class="sc-caption" data-i18n="auth_caption_1">Page Connexion — email + mot de passe + JWT</div>
       </div>
       <div>
-        <div class="sc-img-wrap"><img src="../data/projects/images/BudgETS/Inscription.png" alt="Page d'inscription"></div>
+        <div class="sc-img-wrap"><img src="../data/projects/images/BudgETS/Inscription.png" data-i18n-alt="auth_alt_2" alt="Page d'inscription"></div>
         <div class="sc-caption" data-i18n="auth_caption_2">Page Inscription — formulaire complet + stockage DB</div>
       </div>
     </div>
@@ -250,12 +116,12 @@ footer{border-top:1px solid var(--line);padding:32px 0}
   <div class="wrap">
     <div class="sec-ey reveal" data-i18n="dash_ey">Tableau de bord</div>
     <h2 class="sec-t reveal" data-i18n="dash_title">Page principale</h2>
-    <p style="font-size:15px;color:var(--text-muted);max-width:680px;margin-bottom:32px" class="reveal d1" data-i18n-html="dash_desc">
-      Après connexion, l'utilisateur accède à son tableau de bord personnel. Il visualise son <strong style="color:var(--text)">solde du mois</strong>, ses différentes <strong style="color:var(--text)">enveloppes budgétaires</strong> avec un graphique PieChart de répartition, et ses <strong style="color:var(--text)">objectifs d'épargne</strong>. Toutes les données sont récupérées dynamiquement depuis l'API et persistées en base de données.
+    <p class="sec-desc reveal d1" data-i18n-html="dash_desc">
+      Après connexion, l'utilisateur accède à son tableau de bord personnel. Il visualise son <strong>solde du mois</strong>, ses différentes <strong>enveloppes budgétaires</strong> avec un graphique PieChart de répartition, et ses <strong>objectifs d'épargne</strong>. Toutes les données sont récupérées dynamiquement depuis l'API et persistées en base de données.
     </p>
     <div class="reveal d1">
-      <div class="sc-img-wrap" style="max-width:480px;margin:0 auto"><img src="../data/projects/images/BudgETS/PagePrincipale.png" alt="Page principale BudgETS" style="object-fit:cover;object-position:top;width:100%"></div>
-      <div class="sc-caption" style="text-align:center;margin-top:10px" data-i18n="dash_caption">Dashboard — PieChart · Enveloppes · Objectifs</div>
+      <div class="sc-img-wrap sc-narrow"><img src="../data/projects/images/BudgETS/PagePrincipale.png" data-i18n-alt="dash_alt" alt="Page principale BudgETS"></div>
+      <div class="sc-caption" data-i18n="dash_caption">Dashboard — PieChart · Enveloppes · Objectifs</div>
     </div>
   </div>
 </section>
@@ -265,16 +131,16 @@ footer{border-top:1px solid var(--line);padding:32px 0}
   <div class="wrap">
     <div class="sec-ey reveal" data-i18n="env_ey">Fonctionnalités clés</div>
     <h2 class="sec-t reveal" data-i18n="env_title">Enveloppes & Objectifs</h2>
-    <p style="font-size:15px;color:var(--text-muted);max-width:680px;margin-bottom:32px" class="reveal d1" data-i18n-html="env_desc">
-      Chaque enveloppe et objectif dispose d'une page dédiée avec graphique de visualisation. Les données sont <strong style="color:var(--text)">ajoutées dynamiquement</strong> via l'API et stockées en base de données MySQL. La page Objectif permet d'<strong style="color:var(--text)">inviter d'autres utilisateurs</strong> dans un objectif commun — chaque participant peut contribuer à l'épargne, rendant les objectifs partagés plus motivants et atteignables. Un utilisateur peut également <strong style="color:var(--text)">se retirer d'un objectif commun</strong> à tout moment via le bouton «&nbsp;Quitter&nbsp;».
+    <p class="sec-desc reveal d1" data-i18n-html="env_desc">
+      Chaque enveloppe et objectif dispose d'une page dédiée avec graphique de visualisation. Les données sont <strong>ajoutées dynamiquement</strong> via l'API et stockées en base de données MySQL. La page Objectif permet d'<strong>inviter d'autres utilisateurs</strong> dans un objectif commun — chaque participant peut contribuer à l'épargne, rendant les objectifs partagés plus motivants et atteignables. Un utilisateur peut également <strong>se retirer d'un objectif commun</strong> à tout moment via le bouton «&nbsp;Quitter&nbsp;».
     </p>
     <div class="sc-pair reveal d1">
       <div>
-        <div class="sc-img-wrap"><img src="../data/projects/images/BudgETS/PageEnveloppe.png" alt="Page Enveloppe" style="object-fit:cover;object-position:top;height:420px;width:100%"></div>
+        <div class="sc-img-wrap"><img src="../data/projects/images/BudgETS/PageEnveloppe.png" data-i18n-alt="env_alt_1" alt="Page Enveloppe" class="sc-tall"></div>
         <div class="sc-caption" data-i18n="env_caption_1">Page Enveloppe — liste des dépenses + graphique barres hebdomadaire</div>
       </div>
       <div>
-        <div class="sc-img-wrap"><img src="../data/projects/images/BudgETS/PageObjectif.png" alt="Page Objectif" style="object-fit:cover;object-position:top;height:420px;width:100%"></div>
+        <div class="sc-img-wrap"><img src="../data/projects/images/BudgETS/PageObjectif.png" data-i18n-alt="env_alt_2" alt="Page Objectif" class="sc-tall"></div>
         <div class="sc-caption" data-i18n="env_caption_2">Page Objectif — progression épargne + graphique mensuel</div>
       </div>
     </div>
@@ -286,12 +152,12 @@ footer{border-top:1px solid var(--line);padding:32px 0}
   <div class="wrap">
     <div class="sec-ey reveal" data-i18n="profil_ey">Gestion du profil</div>
     <h2 class="sec-t reveal" data-i18n="profil_title">Page Profil</h2>
-    <p style="font-size:15px;color:var(--text-muted);max-width:680px;margin-bottom:32px" class="reveal d1" data-i18n-html="profil_desc">
-      La page profil affiche les informations personnelles de l'utilisateur récupérées depuis l'API. La photo de profil est stockée sur <strong style="color:var(--text)">Cloudinary</strong> et référencée en base de données. L'utilisateur peut modifier ses informations ou supprimer son compte, chaque action déclenchant la requête API correspondante.
+    <p class="sec-desc reveal d1" data-i18n-html="profil_desc">
+      La page profil affiche les informations personnelles de l'utilisateur récupérées depuis l'API. La photo de profil est stockée sur <strong>Cloudinary</strong> et référencée en base de données. L'utilisateur peut modifier ses informations ou supprimer son compte, chaque action déclenchant la requête API correspondante.
     </p>
-    <div class="reveal d1" style="max-width:500px">
-      <div class="sc-img-wrap"><img src="../data/projects/images/BudgETS/PageProfile.png" alt="Page Profil"></div>
-      <div class="sc-caption" style="margin-top:8px" data-i18n="profil_caption">Page Profil — données persistées + Cloudinary pour les photos</div>
+    <div class="sc-profil reveal d1">
+      <div class="sc-img-wrap"><img src="../data/projects/images/BudgETS/PageProfile.png" data-i18n-alt="profil_alt" alt="Page Profil"></div>
+      <div class="sc-caption" data-i18n="profil_caption">Page Profil — données persistées + Cloudinary pour les photos</div>
     </div>
   </div>
 </section>
@@ -334,7 +200,7 @@ footer{border-top:1px solid var(--line);padding:32px 0}
         <span class="c-num">05</span>
         <div class="c-body">
           <div class="c-title" data-i18n="contrib_5_title">Header dynamique — SessionStorage</div>
-          <div class="c-text" data-i18n-html="contrib_5_text">Développement du header de l'application en prenant en compte l'état de connexion de l'utilisateur, stocké en <strong style="color:var(--text)">SessionStorage</strong>. Le header adapte son contenu selon cet état (affichage du profil, navigation conditionnelle), ce qui implique de lire et d'écouter les changements de session pour garder l'interface cohérente.</div>
+          <div class="c-text" data-i18n-html="contrib_5_text">Développement du header de l'application en prenant en compte l'état de connexion de l'utilisateur, stocké en <strong>SessionStorage</strong>. Le header adapte son contenu selon cet état (affichage du profil, navigation conditionnelle), ce qui implique de lire et d'écouter les changements de session pour garder l'interface cohérente.</div>
         </div>
       </li>
       <li class="reveal d1">
@@ -447,59 +313,22 @@ footer{border-top:1px solid var(--line);padding:32px 0}
   </div>
 </footer>
 
+<!-- Bibliothèque et textes -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="../data/translations.js"></script>
-<script src="../js/i18n.js"></script>
-<script src="../js/chatbot.js"></script>
-<script>
-document.addEventListener("DOMContentLoaded",()=>{
-  I18n.init();
-});
+<script src="../data/i18n/core.js"></script>
+<script src="../data/i18n/budgets.js"></script>
+<script src="../data/i18n/chatbot.js"></script>
 
-</script>
+<!-- Modules communs -->
+<script src="../js/core/i18n.js"></script>
+<script src="../js/core/reveal.js"></script>
+<script src="../js/chatbot/model.js"></script>
+<script src="../js/chatbot/view.js"></script>
+<script src="../js/chatbot/controller.js"></script>
+<script src="../js/projects/main.js"></script>
 
-
-<script>
-const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.10});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-
-(function(){
-  const cv=document.getElementById('proj-canvas');
-  if(!cv||!(cv.getContext('webgl')||cv.getContext('experimental-webgl')))return;
-  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(50,cv.clientWidth/cv.clientHeight,.1,100);
-  cam.position.z=14;
-  const ren=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
-  ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.setSize(cv.clientWidth,cv.clientHeight);
-  scene.add(new THREE.AmbientLight(0xffffff,.4));
-  const d1=new THREE.DirectionalLight(0x4ade80,1.2);d1.position.set(5,5,6);scene.add(d1);
-  const d2=new THREE.DirectionalLight(0x22c55e,.6);d2.position.set(-5,-3,4);scene.add(d2);
-  const CFG=[
-    {w:1.8,h:1.1,d:.12,wire:true, c:0x4ade80,o:.9, p:[-4.2,1.8,-2]},
-    {w:1.4,h:.9, d:.10,wire:false,c:0x22c55e,o:.35,p:[4.0,2.0,-3]},
-    {w:2.0,h:1.2,d:.14,wire:true, c:0x4ade80,o:.8, p:[3.5,-2.2,-1]},
-    {w:1.2,h:.8, d:.08,wire:false,c:0x86efac,o:.3, p:[-3.8,-1.8,-2.5]},
-    {w:.9, h:.6, d:.08,wire:true, c:0x4ade80,o:.7, p:[.5,.5,-5]},
-  ];
-  const meshes=[];
-  CFG.forEach(c=>{
-    const mat=new THREE.MeshStandardMaterial({color:c.c,wireframe:c.wire,roughness:.4,metalness:.2,transparent:true,opacity:c.o});
-    const m=new THREE.Mesh(new THREE.BoxGeometry(c.w,c.h,c.d),mat);
-    m.position.set(...c.p);
-    m.userData={rx:(Math.random()-.5)*.005,ry:(Math.random()-.5)*.007,fo:Math.random()*Math.PI*2,fs:.4+Math.random()*.3,by:c.p[1]};
-    scene.add(m);meshes.push(m);
-  });
-  let mx=0,my=0,tx=0,ty=0;
-  window.addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
-  window.addEventListener('resize',()=>{cam.aspect=cv.clientWidth/cv.clientHeight;cam.updateProjectionMatrix();ren.setSize(cv.clientWidth,cv.clientHeight);});
-  const t0=Date.now();
-  (function loop(){
-    requestAnimationFrame(loop);const t=(Date.now()-t0)/1000;
-    tx+=(mx-tx)*.04;ty+=(my-ty)*.04;
-    meshes.forEach(m=>{m.rotation.x+=m.userData.rx;m.rotation.y+=m.userData.ry;m.position.y=m.userData.by+Math.sin(t*m.userData.fs+m.userData.fo)*.3;});
-    cam.position.x=tx*1.5;cam.position.y=-ty*1.0;cam.lookAt(scene.position);ren.render(scene,cam);
-  })();
-})();
-</script>
+<!-- Page -->
+<script src="../js/projects/budgets-scene.js"></script>
 
 </body>
 </html>

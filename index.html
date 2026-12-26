@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/home.css" />
   <link rel="stylesheet" href="css/chatbot.css">
 </head>
 <body>
@@ -478,19 +478,28 @@
 <!-- ============================================================
      SCRIPTS — data → modules → entry point
      ============================================================ -->
+<!-- Bibliothèque et textes -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="data/translations.js"></script>
-<script src="js/theme.js"></script>
-<script src="js/i18n.js"></script>
-<script src="js/chatbot.js"></script>
-<script src="js/reveal.js"></script>
-<script src="js/hero-scene.js"></script>
-<script src="js/scene.js"></script>
-<script src="js/scroll-fx.js"></script>
-<script src="js/cursor.js"></script>
-<script src="js/particles.js"></script>
-<script src="js/typewriter.js"></script>
-<script src="js/main.js"></script>
+<script src="data/i18n/core.js"></script>
+<script src="data/i18n/home.js"></script>
+<script src="data/i18n/chatbot.js"></script>
+
+<!-- Modules communs -->
+<script src="js/core/i18n.js"></script>
+<script src="js/core/reveal.js"></script>
+<script src="js/chatbot/model.js"></script>
+<script src="js/chatbot/view.js"></script>
+<script src="js/chatbot/controller.js"></script>
+
+<!-- Accueil -->
+<script src="js/home/theme.js"></script>
+<script src="js/home/scroll-fx.js"></script>
+<script src="js/home/hero-scene.js"></script>
+<script src="js/home/particles.js"></script>
+<script src="js/home/skills-scene.js"></script>
+<script src="js/home/cursor.js"></script>
+<script src="js/home/typewriter.js"></script>
+<script src="js/home/main.js"></script>
 
 </body>
 </html>

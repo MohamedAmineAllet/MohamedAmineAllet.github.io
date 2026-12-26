@@ -1,5 +1,5 @@
 // ============================================================
-// js/drone-meteo.js
+// js/projects/drone-meteo.js
 // Graphe de la prédiction météo : température réelle et prédite.
 // Dépend de : data/drone-meteo.js (DRONE_METEO), TRANSLATIONS
 // ============================================================

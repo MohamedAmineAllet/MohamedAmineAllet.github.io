@@ -1,5 +1,5 @@
 // ============================================================
-// js/scroll-fx.js
+// js/home/scroll-fx.js
 // Scroll progress bar + shared scroll state for 3D scenes.
 // Exposes window.portfolioState = { scrollY, scrollVelocity }
 // ============================================================

@@ -1,9 +1,9 @@
 // ============================================================
-// js/moodle-phone.js
+// js/projects/minimoodle-phone.js
 // Téléphone 3D (CSS) de la page Mini Moodle : le visiteur navigue
 // dans les maquettes Figma en touchant leurs vrais boutons.
 // Une visite automatique tourne jusqu'à la première interaction.
-// Dépend de : data/translations.js, js/i18n.js (déjà initialisé)
+// Dépend de : data/i18n/, js/i18n.js (déjà initialisé)
 // ============================================================
 
 (() => {

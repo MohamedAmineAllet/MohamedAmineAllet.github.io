@@ -1,7 +1,7 @@
 // ============================================================
-// js/i18n.js
+// js/core/i18n.js
 // Handles language detection, switching, and DOM updates.
-// Depends on: data/translations.js (TRANSLATIONS global)
+// Depends on: data/i18n/ (TRANSLATIONS global)
 // ============================================================
 
 const I18n = (() => {

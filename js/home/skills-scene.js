@@ -1,12 +1,9 @@
 // ============================================================
-// js/scene.js
+// js/home/skills-scene.js
 // SkillsScene → skills section (rotating tori + scroll boost)
 // The hero scene lives in hero-scene.js.
 // Reads window.portfolioState set by scroll-fx.js.
 // ============================================================
-
-
-// ── SKILLS BACKGROUND SCENE ───────────────────────────────────
 
 const SkillsScene = (() => {
 

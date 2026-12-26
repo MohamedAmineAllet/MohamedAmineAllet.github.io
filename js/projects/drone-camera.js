@@ -1,5 +1,5 @@
 // ============================================================
-// js/drone-camera.js
+// js/projects/drone-camera.js
 // Pilotage du drone avec la vraie caméra du visiteur.
 // L'image est analysée sur son appareil et n'est envoyée nulle part.
 // MediaPipe n'est téléchargé qu'au clic sur le bouton.

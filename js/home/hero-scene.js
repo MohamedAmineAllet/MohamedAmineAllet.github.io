@@ -1,5 +1,5 @@
 // ============================================================
-// js/hero-scene.js
+// js/home/hero-scene.js
 // Accueil : un nuage de particules ("données brutes") qui
 // s'assemble en réseau de neurones, en drone, puis en graphique.
 //   • les particules s'écartent devant la souris
@@ -8,7 +8,7 @@
 // Three.js r128.
 // ============================================================
 
-const Scene = (() => {
+const HeroScene = (() => {
 
   const REDUCED  = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const COUNT    = innerWidth < 760 ? 9000 : 17000;

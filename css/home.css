@@ -1,10 +1,11 @@
 /* ============================================================
-   css/style.css
+   css/home.css
+   Page d'accueil
    Design tokens → reset → layout → components → utilities
    ============================================================ */
 
 
-/* ── 1. DESIGN TOKENS ─────────────────────────────────────── */
+/* ── 1. DESIGN TOKENS ───────────────────────────────────────── */
 
 :root,
 html[data-theme="dark"] {
@@ -37,7 +38,7 @@ html[data-theme="light"] {
 }
 
 
-/* ── 2. RESET ──────────────────────────────────────────────── */
+/* ── 2. RESET ───────────────────────────────────────────────── */
 
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -62,7 +63,7 @@ img         { max-width: 100%; display: block; }
 }
 
 
-/* ── 3. LAYOUT ─────────────────────────────────────────────── */
+/* ── 3. LAYOUT ──────────────────────────────────────────────── */
 
 .wrap    { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
 section  { position: relative; padding: 140px 0; }
@@ -73,7 +74,7 @@ section  { position: relative; padding: 140px 0; }
 }
 
 
-/* ── 4. TYPOGRAPHY ─────────────────────────────────────────── */
+/* ── 4. TYPOGRAPHY ──────────────────────────────────────────── */
 
 h1, h2, h3    { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; }
 h2.section-title { font-size: clamp(28px, 4vw, 42px); margin-bottom: 18px; }
@@ -104,7 +105,7 @@ h2.section-title { font-size: clamp(28px, 4vw, 42px); margin-bottom: 18px; }
 }
 
 
-/* ── 5. SCROLL REVEAL ──────────────────────────────────────── */
+/* ── 5. SCROLL REVEAL ───────────────────────────────────────── */
 
 .reveal {
   opacity:    0;
@@ -118,7 +119,7 @@ h2.section-title { font-size: clamp(28px, 4vw, 42px); margin-bottom: 18px; }
 .reveal.d3 { transition-delay: 0.24s; }
 
 
-/* ── 6. NAVIGATION ─────────────────────────────────────────── */
+/* ── 6. NAVIGATION ──────────────────────────────────────────── */
 
 header {
   position:    fixed;
@@ -196,7 +197,7 @@ nav {
 #lang-toggle    { min-width: 46px; justify-content: center; }
 
 
-/* ── 7. HERO ───────────────────────────────────────────────── */
+/* ── 7. HERO ────────────────────────────────────────────────── */
 
 .hero {
   min-height:  calc(100svh - 68px); /* moins la barre de navigation */
@@ -307,7 +308,7 @@ nav {
 @media (max-width: 720px) { .scroll-hint { display: none; } }
 
 
-/* ── 8. BUTTONS ────────────────────────────────────────────── */
+/* ── 8. BUTTONS ─────────────────────────────────────────────── */
 
 .btn {
   font-family:    var(--font-mono);
@@ -339,8 +340,23 @@ nav {
   transform:    translateY(-2px);
 }
 
+.btn-cv {
+  border-color: var(--amber);
+  color:        var(--amber);
+}
+.btn-cv:hover {
+  background:    var(--amber);
+  color:         var(--bg);
+  border-color:  var(--amber);
+  transform:     translateY(-2px);
+  box-shadow:    0 8px 24px -8px rgba(242,169,59,0.4);
+}
 
-/* ── 9. ABOUT ──────────────────────────────────────────────── */
+/* Pour l'effet magnétique (js/home/cursor.js) */
+.btn { will-change: transform; }
+
+
+/* ── 9. ABOUT ───────────────────────────────────────────────── */
 
 .about-grid {
   display:               grid;
@@ -375,10 +391,7 @@ nav {
 .stat-value { font-family: var(--font-display); font-size: 15px; color: var(--text); }
 
 
-/* ── 10. SKILLS ────────────────────────────────────────────── */
-
-/* Image Logo technologies/Etc. */
-
+/* ── 10. SKILLS ─────────────────────────────────────────────── */
 
 /* Mode sombre : montre version blanche, cache version noire */
 html[data-theme="dark"]  .logo-dark-only  { display: block; }
@@ -422,78 +435,7 @@ html[data-theme="light"] .logo-light-only { display: block; }
 .tag:hover { color: var(--teal); border-color: var(--teal); transform: translateY(-1px); }
 
 
-/* ── 11. PROJECTS ──────────────────────────────────────────── */
-
-.project-card {
-  border:        1px solid var(--line);
-  background:    var(--bg-panel);
-  border-radius: 6px;
-  padding:       40px;
-  margin-bottom: 24px;
-  overflow:      hidden;
-  transition: border-color 0.3s ease, transform 0.3s ease, background 0.4s ease;
-}
-.project-card:last-child { margin-bottom: 0; }
-.project-card:hover      { border-color: var(--line-strong); transform: translateY(-3px); }
-
-.project-top {
-  display:         flex;
-  justify-content: space-between;
-  align-items:     flex-start;
-  flex-wrap:       wrap;
-  gap:             14px;
-  margin-bottom:   6px;
-}
-.project-name { font-size: 22px; }
-.project-role { font-family: var(--font-mono); font-size: 12px; color: var(--amber); letter-spacing: 0.04em; }
-.project-date { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); white-space: nowrap; }
-
-.project-desc {
-  color:         var(--text-muted);
-  font-size:     15px;
-  margin:        18px 0 22px;
-  max-width:     760px;
-}
-.project-desc li {
-  margin-bottom: 10px;
-  list-style:    none;
-  padding-left:  18px;
-  position:      relative;
-}
-.project-desc li::before {
-  content:      '';
-  position:     absolute; left: 0; top: 9px;
-  width: 6px; height: 6px;
-  background:   var(--teal);
-  border-radius:1px;
-  transform:    rotate(45deg);
-}
-.project-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-
-
-/* ── 12. CONTACT ───────────────────────────────────────────── */
-
-.contact          { text-align: center; }
-.contact h2       { font-size: clamp(30px, 5vw, 52px); margin-bottom: 20px; }
-.contact > p      { color: var(--text-muted); max-width: 480px; margin: 0 auto 40px; }
-.contact-links    { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; }
-
-
-/* ── 13. FOOTER ────────────────────────────────────────────── */
-
-footer {
-  border-top: 1px solid var(--line);
-  padding:    32px 0;
-  text-align: center;
-}
-footer p {
-  font-family: var(--font-mono);
-  font-size:   12px;
-  color:       var(--text-muted);
-}
-
-
-/* ── 14. SKILLS ICON CARDS ─────────────────────────────────── */
+/* ── 11. SKILLS ICON CARDS ──────────────────────────────────── */
 
 /* Canvas behind the skills section */
 #skills > .skills-bg {
@@ -534,8 +476,6 @@ html[data-theme="light"] #skills-canvas { opacity: 0.40; }
   border-radius:   8px;
   background:      var(--bg-panel);
   cursor:          default;
-  animation:       cardIn 0.45s cubic-bezier(.16,.84,.44,1) both;
-  animation-delay: calc(var(--i, 0) * 55ms);
   transition:      transform 0.25s ease, border-color 0.25s ease,
                    box-shadow 0.25s ease, background 0.4s ease;
   perspective:     400px;
@@ -558,7 +498,6 @@ html[data-theme="light"] #skills-canvas { opacity: 0.40; }
 
 /* Invert monochrome logos (e.g. GitHub) in dark mode */
 html[data-theme="dark"]  .logo-invert-dark  { filter: invert(0.82) brightness(1.1); }
-html[data-theme="light"] .logo-invert-light { filter: invert(0.6); }
 
 .skill-label {
   font-family: var(--font-mono);
@@ -585,242 +524,18 @@ html[data-theme="light"] .logo-invert-light { filter: invert(0.6); }
   background:       transparent;
 }
 
-/* Entrance animation */
+/* Entrance animation, once the parent .reveal becomes .in */
+.skills-grid.reveal.in .skill-icon-card {
+  animation:       cardIn 0.45s cubic-bezier(.16,.84,.44,1) both;
+  animation-delay: calc(var(--i, 0) * 55ms);
+}
 @keyframes cardIn {
   from { opacity: 0; transform: translateY(18px) scale(0.9); }
   to   { opacity: 1; transform: translateY(0)    scale(1);   }
 }
 
 
-/* ── 15. SCROLL PROGRESS BAR ───────────────────────────────── */
-
-#scroll-progress {
-  position:        fixed;
-  top:             0; left: 0;
-  width:           100%;
-  height:          2px;
-  background:      linear-gradient(90deg, var(--teal), var(--amber));
-  transform-origin: left;
-  transform:       scaleX(0);
-  z-index:         200;
-  pointer-events:  none;
-}
-
-
-/* ── 16. CUSTOM CURSOR ─────────────────────────────────────── */
-
-body.custom-cursor,
-body.custom-cursor * { cursor: none !important; }
-
-#cursor-dot {
-  position:       fixed;
-  top: 0; left: 0;
-  width:          7px;
-  height:         7px;
-  background:     var(--teal);
-  border-radius:  50%;
-  pointer-events: none;
-  z-index:        9999;
-  mix-blend-mode: difference;
-  transition:     width 0.2s ease, height 0.2s ease, background 0.2s ease;
-}
-#cursor-dot.hovered {
-  width:      10px;
-  height:     10px;
-  background: var(--amber);
-}
-
-#cursor-ring {
-  position:       fixed;
-  top: 0; left: 0;
-  width:          38px;
-  height:         38px;
-  border:         1.5px solid var(--teal);
-  border-radius:  50%;
-  pointer-events: none;
-  z-index:        9998;
-  opacity:        0.55;
-  transition:     border-color 0.3s ease, opacity 0.3s ease;
-  /* transform applied by JS — no CSS transition on transform for smoothness */
-}
-#cursor-ring.hovered {
-  border-color: var(--amber);
-  opacity:      0.75;
-}
-
-
-/* ── 17. MAGNETIC BUTTON RESET ─────────────────────────────── */
-
-/* Ensure magnetic transform doesn't fight other hover transforms */
-.btn { will-change: transform; }
-
-
-/* ── 18. SKILL CARD ANIMATION FIX ─────────────────────────── */
-
-/* Cards only animate after the parent .reveal becomes .in */
-.skill-icon-card                { animation: none; }
-.skills-grid.reveal.in .skill-icon-card {
-  animation:       cardIn 0.45s cubic-bezier(.16,.84,.44,1) both;
-  animation-delay: calc(var(--i, 0) * 55ms);
-}
-
-
-/* ── 19. BACKGROUND PARTICLE CANVAS ────────────────────────── */
-
-#bg-canvas {
-  position:       fixed;
-  top:            0; left: 0;
-  width:          100%;
-  height:         100%;
-  z-index:        0;
-  pointer-events: none;
-  opacity:        0.7;
-  transition:     opacity 0.4s ease;
-}
-html[data-theme="light"] #bg-canvas { opacity: 0.45; }
-
-/* Ensure all sections sit above the bg canvas */
-header, section, footer { position: relative; z-index: 1; }
-
-
-/* ── 20. EXPERIENCE & EDUCATION TIMELINE ───────────────────── */
-
-.exp-grid {
-  display:               grid;
-  grid-template-columns: 1fr 1fr;
-  gap:                   56px;
-  align-items:           start;
-}
-@media (max-width: 860px) { .exp-grid { grid-template-columns: 1fr; gap: 48px; } }
-
-.exp-col-head {
-  display:        flex;
-  align-items:    center;
-  gap:            10px;
-  font-family:    var(--font-mono);
-  font-size:      12px;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color:          var(--teal);
-  margin-bottom:  28px;
-}
-.exp-col-head svg { width: 16px; height: 16px; flex-shrink: 0; }
-
-.xp-col-label-next { margin-top: 44px; }
-
-/* Vertical timeline rail */
-.timeline {
-  position:    relative;
-  padding-left: 22px;
-}
-.timeline::before {
-  content:    '';
-  position:   absolute;
-  left:       0; top: 6px; bottom: 24px;
-  width:      1px;
-  background: linear-gradient(to bottom, var(--teal), transparent);
-  opacity:    0.28;
-}
-
-.tl-item {
-  position:      relative;
-  margin-bottom: 24px;
-}
-.tl-item:last-child { margin-bottom: 0; }
-
-/* Dot on the rail */
-.tl-dot {
-  position:      absolute;
-  left:          -26px;
-  top:           10px;
-  width:         8px; height: 8px;
-  border:        1.5px solid var(--teal);
-  border-radius: 50%;
-  background:    var(--bg);
-  transition:    background 0.25s ease;
-}
-.tl-item:hover .tl-dot { background: var(--teal); }
-
-/* Card */
-.tl-card {
-  background:    var(--bg-panel);
-  border:        1px solid var(--line);
-  border-radius: 6px;
-  padding:       20px 22px;
-  transition:    border-color 0.25s ease, transform 0.25s ease, background 0.4s ease;
-}
-.tl-item:hover .tl-card {
-  border-color: var(--line-strong);
-  transform:    translateX(4px);
-}
-
-.tl-title {
-  font-family:   var(--font-display);
-  font-size:     15px;
-  font-weight:   600;
-  margin-bottom: 4px;
-}
-.tl-org {
-  font-size:     13px;
-  color:         var(--teal);
-  margin-bottom: 5px;
-}
-.tl-date {
-  font-family:    var(--font-mono);
-  font-size:      11px;
-  color:          var(--text-muted);
-  margin-bottom:  10px;
-}
-.tl-badge {
-  display:        inline-flex;
-  align-items:    center;
-  font-family:    var(--font-mono);
-  font-size:      11px;
-  color:          var(--amber);
-  border:         1px solid rgba(242,169,59,0.3);
-  border-radius:  3px;
-  padding:        3px 9px;
-  margin-bottom:  10px;
-}
-.tl-desc {
-  margin-top:  4px;
-}
-.tl-desc li {
-  font-size:     13px;
-  color:         var(--text-muted);
-  list-style:    none;
-  padding-left:  14px;
-  position:      relative;
-  margin-bottom: 5px;
-  line-height:   1.55;
-}
-.tl-desc li:last-child { margin-bottom: 0; }
-.tl-desc li::before {
-  content:       '';
-  position:      absolute;
-  left: 0; top:  7px;
-  width:  4px; height: 4px;
-  background:    var(--teal);
-  border-radius: 1px;
-  transform:     rotate(45deg);
-  opacity:       0.7;
-}
-
-/* ── 21. CV DOWNLOAD BUTTON ─────────────────────────────────── */
-
-.btn-cv {
-  border-color: var(--amber);
-  color:        var(--amber);
-}
-.btn-cv:hover {
-  background:   var(--amber);
-  color:        var(--bg);
-  transform:    translateY(-2px);
-  box-shadow:   0 8px 24px -8px rgba(242,169,59,0.35);
-}
-
-
-/* ── 20. EXPERIENCE & EDUCATION SECTION ────────────────────── */
+/* ── 12. EXPERIENCE & EDUCATION SECTION ─────────────────────── */
 
 .xp-grid {
   display:               grid;
@@ -847,6 +562,8 @@ header, section, footer { position: relative; z-index: 1; }
   background: var(--teal);
   display: inline-block;
 }
+
+.xp-col-label-next { margin-top: 44px; }
 
 /* Vertical timeline line */
 .timeline {
@@ -922,11 +639,13 @@ header, section, footer { position: relative; z-index: 1; }
   margin-bottom:  10px;
 }
 .tl-desc {
+  margin-top:  4px;
   font-size:   13px;
   color:       var(--text-muted);
   line-height: 1.65;
 }
 .tl-desc li {
+  line-height:   1.55;
   list-style:    none;
   padding-left:  14px;
   position:      relative;
@@ -942,31 +661,157 @@ header, section, footer { position: relative; z-index: 1; }
   background:    var(--teal);
   border-radius: 1px;
   transform:     rotate(45deg);
+  opacity:       0.7;
 }
 
-/* GPA badge */
-.tl-gpa {
-  font-family:  var(--font-mono);
-  font-size:    10.5px;
-  color:        var(--teal);
-  margin-top:   8px;
+
+/* ── 13. PROJECTS ───────────────────────────────────────────── */
+
+.project-card {
+  border:        1px solid var(--line);
+  background:    var(--bg-panel);
+  border-radius: 6px;
+  padding:       40px;
+  margin-bottom: 24px;
+  overflow:      hidden;
+  transition: border-color 0.3s ease, transform 0.3s ease, background 0.4s ease;
+}
+.project-card:last-child { margin-bottom: 0; }
+.project-card:hover      { border-color: var(--line-strong); transform: translateY(-3px); }
+
+.project-top {
+  display:         flex;
+  justify-content: space-between;
+  align-items:     flex-start;
+  flex-wrap:       wrap;
+  gap:             14px;
+  margin-bottom:   6px;
+}
+.project-name { font-size: 22px; }
+.project-role { font-family: var(--font-mono); font-size: 12px; color: var(--amber); letter-spacing: 0.04em; }
+.project-date { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+
+.project-desc {
+  color:         var(--text-muted);
+  font-size:     15px;
+  margin:        18px 0 22px;
+  max-width:     760px;
+}
+.project-desc li {
+  margin-bottom: 10px;
+  list-style:    none;
+  padding-left:  18px;
+  position:      relative;
+}
+.project-desc li::before {
+  content:      '';
+  position:     absolute; left: 0; top: 9px;
+  width: 6px; height: 6px;
+  background:   var(--teal);
+  border-radius:1px;
+  transform:    rotate(45deg);
+}
+.project-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+
+/* ── 14. CONTACT ────────────────────────────────────────────── */
+
+.contact          { text-align: center; }
+.contact h2       { font-size: clamp(30px, 5vw, 52px); margin-bottom: 20px; }
+.contact > p      { color: var(--text-muted); max-width: 480px; margin: 0 auto 40px; }
+.contact-links    { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; }
+
+
+/* ── 15. FOOTER ─────────────────────────────────────────────── */
+
+footer {
+  border-top: 1px solid var(--line);
+  padding:    32px 0;
+  text-align: center;
+}
+footer p {
+  font-family: var(--font-mono);
+  font-size:   12px;
+  color:       var(--text-muted);
 }
 
-/* ── CV download button ─────────────────────────────────────── */
-.btn-cv {
+
+/* ── 16. SCROLL PROGRESS BAR ────────────────────────────────── */
+
+#scroll-progress {
+  position:        fixed;
+  top:             0; left: 0;
+  width:           100%;
+  height:          2px;
+  background:      linear-gradient(90deg, var(--teal), var(--amber));
+  transform-origin: left;
+  transform:       scaleX(0);
+  z-index:         200;
+  pointer-events:  none;
+}
+
+
+/* ── 17. CUSTOM CURSOR ──────────────────────────────────────── */
+
+body.custom-cursor,
+body.custom-cursor * { cursor: none !important; }
+
+#cursor-dot {
+  position:       fixed;
+  top: 0; left: 0;
+  width:          7px;
+  height:         7px;
+  background:     var(--teal);
+  border-radius:  50%;
+  pointer-events: none;
+  z-index:        9999;
+  mix-blend-mode: difference;
+  transition:     width 0.2s ease, height 0.2s ease, background 0.2s ease;
+}
+#cursor-dot.hovered {
+  width:      10px;
+  height:     10px;
+  background: var(--amber);
+}
+
+#cursor-ring {
+  position:       fixed;
+  top: 0; left: 0;
+  width:          38px;
+  height:         38px;
+  border:         1.5px solid var(--teal);
+  border-radius:  50%;
+  pointer-events: none;
+  z-index:        9998;
+  opacity:        0.55;
+  transition:     border-color 0.3s ease, opacity 0.3s ease;
+  /* transform applied by JS — no CSS transition on transform for smoothness */
+}
+#cursor-ring.hovered {
   border-color: var(--amber);
-  color:        var(--amber);
-}
-.btn-cv:hover {
-  background:    var(--amber);
-  color:         var(--bg);
-  border-color:  var(--amber);
-  transform:     translateY(-2px);
-  box-shadow:    0 8px 24px -8px rgba(242,169,59,0.4);
+  opacity:      0.75;
 }
 
 
-/* ── 21. TYPEWRITER ────────────────────────────────────────── */
+/* ── 18. BACKGROUND PARTICLE CANVAS ─────────────────────────── */
+
+#bg-canvas {
+  position:       fixed;
+  top:            0; left: 0;
+  width:          100%;
+  height:         100%;
+  z-index:        0;
+  pointer-events: none;
+  opacity:        0.7;
+  transition:     opacity 0.4s ease;
+}
+html[data-theme="light"] #bg-canvas { opacity: 0.45; }
+
+/* Ensure all sections sit above the bg canvas */
+header, section, footer { position: relative; z-index: 1; }
+
+
+/* ── 19. TYPEWRITER ─────────────────────────────────────────── */
 
 #typewriter-text {
   /* inherits .eyebrow styles — just a plain inline span */

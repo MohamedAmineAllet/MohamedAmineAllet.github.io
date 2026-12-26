@@ -1,5 +1,5 @@
 // ============================================================
-// js/typewriter.js
+// js/home/typewriter.js
 // Cycles through titles by typing + deleting them gradually.
 // Syncs with i18n — switches language without interrupting flow.
 // ============================================================

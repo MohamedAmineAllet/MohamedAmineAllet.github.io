@@ -1,5 +1,5 @@
 // ============================================================
-// js/drone-team.js
+// js/projects/drone-team.js
 // Easter egg : la photo de l'équipe.
 // S'ouvre avec le petit monstre du pied de page, ou après
 // 4 vrilles du drone (une par membre de l'équipe).

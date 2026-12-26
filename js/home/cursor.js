@@ -1,5 +1,5 @@
 // ============================================================
-// js/cursor.js
+// js/home/cursor.js
 // Custom cursor (dot + trailing ring) + magnetic buttons.
 // Skipped on touch devices automatically.
 // ============================================================

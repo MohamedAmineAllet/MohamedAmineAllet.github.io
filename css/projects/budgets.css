@@ -1,0 +1,169 @@
+/* ============================================================
+   css/projects/budgets.css
+   Couleurs et sections propres à la page BudgETS.
+   À charger après css/project.css.
+   ============================================================ */
+
+:root {
+  --bg: #060f09;
+  --bg-panel: #0c1a10;
+  --bg-panel-2: #0f2215;
+  --text: #e8f5e9;
+  --text-muted: #7a9b84;
+  --accent: #4ade80;
+  --accent-dim: #22c55e;
+  --amber: #f2a93b;
+  --line: rgba(74,222,128,.10);
+  --line-strong: rgba(74,222,128,.22);
+  --nav-bg: rgba(6,15,9,.8);
+  --glow: rgba(74,222,128,.45);
+  --wrap: 1060px;
+}
+
+/* ── Hero ── */
+#proj-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: .8;
+}
+.proj-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+}
+
+/* ── Hero stats ── */
+.hero-stats {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin-top: 36px;
+  padding-top: 36px;
+  border-top: 1px solid var(--line);
+}
+.hstat .hstat-val {
+  font-family: var(--fd);
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.hstat .hstat-lbl {
+  font-family: var(--fm);
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+/* ── Overview grid ── */
+.ov-text p { line-height: 1.7; }
+.info-card { transition: border-color .2s; }
+.info-card:hover { border-color: var(--line-strong); }
+
+/* ── Two-col screenshot layout ── */
+.sc-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+@media (max-width: 700px) {
+  .sc-pair { grid-template-columns: 1fr; }
+}
+.sc-img-wrap {
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.sc-img-wrap img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: top;
+  transition: transform .4s ease;
+}
+.sc-img-wrap:hover img { transform: scale(1.02); }
+.sc-caption {
+  font-family: var(--fm);
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: 8px;
+  letter-spacing: .04em;
+}
+
+/* ── Arch ── */
+.arch-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 16px;
+}
+@media (max-width: 760px) {
+  .arch-grid { grid-template-columns: 1fr; }
+}
+.arch-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 22px;
+}
+.arch-icon {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+.arch-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.arch-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* ── Skills tags ── */
+.skills-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.skill-tag {
+  font-family: var(--fm);
+  font-size: 12px;
+  color: var(--text-muted);
+  border: 1px solid var(--line-strong);
+  padding: 7px 13px;
+  border-radius: 3px;
+  transition: color .2s,border-color .2s,transform .2s;
+}
+.skill-tag:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+/* ── Présentation des écrans ── */
+.sec-desc {
+  font-size: 15px;
+  color: var(--text-muted);
+  max-width: 680px;
+  margin-bottom: 32px;
+}
+.sec-desc strong,
+.c-text strong { color: var(--text); }
+.sc-narrow {
+  max-width: 480px;
+  margin: 0 auto;
+}
+.sc-narrow + .sc-caption { margin-top: 10px; }
+.sc-img-wrap .sc-tall { height: 420px; }
+.sc-profil { max-width: 500px; }
+.btn-figma,
+.btn-figma:hover {
+  color: #a259ff;
+  border-color: rgba(162,89,255,.4);
+}

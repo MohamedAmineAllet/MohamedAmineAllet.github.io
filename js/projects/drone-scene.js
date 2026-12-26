@@ -1,13 +1,13 @@
 // ============================================================
-// js/drone-scene.js
+// js/projects/drone-scene.js
 // Animation du haut de la page Drone : un quadrirotor 3D piloté
 // par une main virtuelle (21 points, comme MediaPipe).
 // Les gestes suivent la logique de HandTracking.update() du projet :
 //   x : -1 gauche / +1 droite     (position de la main)
 //   y : +1 avancer (2 doigts) / -1 reculer (3 doigts)
 //   z : -1 monter / +1 descendre  (position de la main)
-// Dépend de : three.js r128, data/translations.js et
-// js/drone-camera.js (facultatifs)
+// Dépend de : three.js r128, data/i18n/ et
+// js/projects/drone-camera.js (facultatifs)
 // ============================================================
 
 (() => {

@@ -1,5 +1,5 @@
 // ============================================================
-// js/particles.js
+// js/home/particles.js
 // Ambient star-like dots with mouse attraction + scroll color shift.
 //   • ~60 dots, more visible, gently attracted to mouse
 //   • Faint connection lines between close dots
