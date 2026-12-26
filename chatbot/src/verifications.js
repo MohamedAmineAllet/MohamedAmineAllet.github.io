@@ -21,6 +21,13 @@ export async function lireQuestion(request) {
     return question;
 }
 
+// Cloudflare indique le pays du visiteur dans request.cf.
+export function verifierPays(request) {
+    if (CONFIG.paysBloques.includes(request.cf?.country)) {
+        throw new ErreurHttp(451, "Le chatbot n'est pas offert dans ton pays.");
+    }
+}
+
 // Le nombre de questions par minute se règle dans wrangler.jsonc.
 export async function verifierLimite(request, limiteur) {
     const ip = request.headers.get("CF-Connecting-IP") ?? "inconnu";

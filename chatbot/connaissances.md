@@ -60,7 +60,7 @@ Exemple :
 - Prédiction météo : le modèle prédit la température maximale du lendemain à Montréal, avec une erreur moyenne de 2,7 °C.
 - Reconnaissance de gestes : OpenCV capte l'image et MediaPipe repère les articulations de la main. Bouger la main dirige le drone à gauche, à droite, en haut ou en bas. Deux doigts levés : avancer. Trois doigts : reculer.
 - Interface Kivy : joystick, vidéo du drone, suivi de la main, photos et vidéos avec galerie.
-- Données météo : 55 ans de données de Montréal. Quatre versions du modèle, de la régression Ridge à la forêt aléatoire, puis à NeuralProphet. L'erreur de 2,7 °C est celle de la version 2, contre 3,4 °C si on dit simplement « comme aujourd'hui ».
+- Données météo : 55 ans de données de Montréal. Quatre versions du modèle, de la régression Ridge à la forêt aléatoire, puis à NeuralProphet. L'erreur de 2,7 °C vient de la version 2, une régression Ridge avec l'historique, et non de NeuralProphet. Dire simplement « comme aujourd'hui » donne 3,4 °C.
 - Liaison avec le drone : l'application envoie les commandes environ 20 fois par seconde par socket TCP, dans un thread séparé pour ne pas bloquer l'interface. Un client les convertit en vitesses avec DroneKit, puis les envoie à ArduPilot par MAVLink. La vidéo revient par UDP.
 - Sécurité : si la connexion se ferme, le drone passe en maintien de position.
 - Matériel de l'équipe : châssis en X dessiné en 3D, 4 moteurs RS2205, contrôleur SpeedyBee 55A, Raspberry Pi et caméra IMX219.
