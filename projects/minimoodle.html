@@ -167,6 +167,7 @@ footer{border-top:1px solid var(--line);padding:32px 0}
 @media(max-width:860px){.path{grid-template-columns:1fr;gap:28px}.path-store{gap:28px}.link::before{right:auto;left:32px;top:-29px;width:2px;height:28px;background:repeating-linear-gradient(var(--accent) 0 6px,transparent 6px 12px);background-size:2px 12px;animation:none}}
 
 </style>
+<link rel="stylesheet" href="../css/chatbot.css">
 </head>
 <body>
 
@@ -301,6 +302,7 @@ footer{border-top:1px solid var(--line);padding:32px 0}
 
 <script src="../data/translations.js"></script>
 <script src="../js/i18n.js"></script>
+<script src="../js/chatbot.js"></script>
 <script>
 I18n.init();
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.10});

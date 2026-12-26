@@ -399,3 +399,9 @@ FodyWeavers.xsd
 
 # JetBrains Rider
 *.sln.iml
+
+
+# Chatbot : cles secretes et fichiers locaux de Wrangler
+.dev.vars*
+.env*
+.wrangler/

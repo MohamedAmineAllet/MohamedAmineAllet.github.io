@@ -219,6 +219,7 @@ footer{border-top:1px solid var(--line);padding:32px 0}
 .team-txt .btn{background:none}
 @media(prefers-reduced-motion:no-preference){.invader:hover svg{animation:hop .5s steps(2) infinite}@keyframes hop{50%{transform:translateY(-4px)}}}
 </style>
+<link rel="stylesheet" href="../css/chatbot.css">
 </head>
 <body>
 
@@ -436,6 +437,7 @@ footer{border-top:1px solid var(--line);padding:32px 0}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../data/translations.js"></script>
 <script src="../js/i18n.js"></script>
+<script src="../js/chatbot.js"></script>
 <script>
 I18n.init();
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.12});

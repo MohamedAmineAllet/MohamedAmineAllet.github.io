@@ -1,0 +1,170 @@
+/* ============================================================
+   css/chatbot.css
+   Bouton flottant + fenêtre de discussion (js/chatbot.js).
+   Reprend les couleurs de la page : --accent (projets) ou --teal (accueil).
+   ============================================================ */
+
+.cb {
+  --cb-accent: var(--accent, var(--teal));
+  --cb-on:     var(--bg);
+  position:    fixed;
+  right:       24px;
+  bottom:      24px;
+  z-index:     150;
+  font-family: 'Inter', sans-serif;
+  line-height: 1.5;
+}
+html[data-theme="light"] .cb { --cb-accent: #0b7669; --cb-on: #fff; }
+
+.cb [hidden] { display: none !important; }
+.cb button   { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.cb svg      { display: block; width: 100%; height: 100%; }
+.cb :focus-visible { outline: 2px solid var(--cb-accent); outline-offset: 3px; }
+.cb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ── Bouton ── */
+.cb .cb-btn {
+  display:       flex;
+  align-items:   center;
+  height:        60px;
+  padding:       0 14px;
+  border-radius: 30px;
+  background:    var(--cb-accent);
+  color:         var(--cb-on);
+  box-shadow:    0 10px 30px rgba(0, 0, 0, .35);
+  transition:    transform .25s ease;
+}
+.cb .cb-btn:hover { transform: translateY(-3px); }
+.cb-ico { width: 32px; height: 32px; flex: none; }
+.cb-txt {
+  max-width:   220px;
+  padding:     0 8px 0 10px;
+  overflow:    hidden;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size:   15px;
+  transition:  max-width .35s ease, padding .35s ease, opacity .2s ease;
+}
+.cb-mini .cb-txt { max-width: 0; padding: 0; opacity: 0; }
+.cb-open .cb-btn { display: none; }
+
+.cb-btn .cb-eyes { transform-origin: 16px 15px; animation: cb-blink 5s infinite; }
+@keyframes cb-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+
+/* ── Invitation ── */
+.cb-hint {
+  position:      absolute;
+  right:         0;
+  bottom:        74px;
+  display:       flex;
+  align-items:   center;
+  width:         max-content;
+  max-width:     min(300px, calc(100vw - 32px));
+  background:    var(--bg-panel);
+  color:         var(--text);
+  border:        1px solid var(--cb-accent);
+  border-radius: 16px 16px 4px 16px;
+  box-shadow:    0 10px 30px rgba(0, 0, 0, .35);
+  animation:     cb-in .35s ease;
+}
+.cb .cb-hint-txt { padding: 12px 0 12px 16px; font-size: 14px; text-align: left; }
+@keyframes cb-in { from { transform: translateY(10px); } } /* pas de fondu : le texte reste lisible même si la page rame */
+
+.cb .cb-x { width: 40px; height: 40px; padding: 13px; flex: none; color: var(--text-muted); }
+.cb .cb-x:hover { color: var(--text); }
+
+/* ── Fenêtre ── */
+.cb-panel {
+  display:        flex;
+  flex-direction: column;
+  width:          380px;
+  height:         min(560px, calc(100vh - 110px));
+  height:         min(560px, calc(100dvh - 110px));
+  background:     var(--bg-panel);
+  color:          var(--text);
+  border:         1px solid var(--line-strong);
+  border-radius:  20px;
+  box-shadow:     0 24px 70px rgba(0, 0, 0, .5);
+  overflow:       hidden;
+  animation:      cb-in .3s ease;
+}
+.cb-head {
+  display:       flex;
+  align-items:   center;
+  gap:           12px;
+  padding:       12px 10px 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.cb-head h2 { flex: 1; font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; letter-spacing: 0; }
+.cb-avatar  { width: 28px; height: 28px; color: var(--cb-accent); }
+
+.cb-log {
+  flex:           1;
+  display:        flex;
+  flex-direction: column;
+  gap:            10px;
+  padding:        16px;
+  overflow-y:     auto;
+  overscroll-behavior: contain;
+}
+.cb-log:focus-visible { outline-offset: -3px; }
+.cb-msg {
+  max-width:     86%;
+  padding:       10px 14px;
+  font-size:     14.5px;
+  white-space:   pre-wrap;
+  overflow-wrap: anywhere;
+  border-radius: 16px;
+}
+.cb-bot  { align-self: flex-start; background: var(--bg); border-bottom-left-radius: 4px; }
+.cb-user { align-self: flex-end; background: var(--cb-accent); color: var(--cb-on); border-bottom-right-radius: 4px; }
+.cb-wait { color: var(--text-muted); animation: cb-pulse 1.4s ease-in-out infinite; }
+.cb-err a { color: var(--cb-accent); text-decoration: underline; }
+@keyframes cb-pulse { 50% { opacity: .5; } }
+
+.cb-sugg { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 4px; }
+.cb .cb-sugg button {
+  padding:       9px 14px;
+  font-size:     14px;
+  text-align:    left;
+  color:         var(--cb-accent);
+  border:        1px solid var(--line-strong);
+  border-radius: 14px;
+  transition:    border-color .2s ease;
+}
+.cb .cb-sugg button:hover { border-color: var(--cb-accent); }
+
+.cb-form { display: flex; gap: 8px; padding: 12px 12px 6px; border-top: 1px solid var(--line); }
+.cb-form input {
+  flex:          1;
+  min-width:     0;
+  height:        44px;
+  padding:       0 14px;
+  font:          16px 'Inter', sans-serif; /* 16px : évite le zoom automatique sur iPhone */
+  color:         var(--text);
+  background:    var(--bg);
+  border:        1px solid var(--line-strong);
+  border-radius: 14px;
+}
+.cb .cb-send { width: 44px; height: 44px; padding: 12px; flex: none; border-radius: 14px; background: var(--cb-accent); color: var(--cb-on); }
+.cb .cb-send:disabled { opacity: .45; cursor: default; }
+.cb-note { padding: 0 16px 12px; font-size: 12px; line-height: 1.4; color: var(--text-muted); }
+
+/* ── Contrôles 3D remontés pour ne pas passer sous le bouton ── */
+@media (min-width: 1001px) { .has-cb .hero-shapes { bottom: 100px; } }
+@media (min-width: 861px) {
+  .has-cb .stage    { --pb: 184px; }
+  .has-cb .cam-ctl  { bottom: 104px; }
+  .has-cb .hud-hint { bottom: 148px; }
+}
+
+/* ── Téléphone ── */
+@media (max-width: 520px) {
+  .cb { right: 16px; bottom: 16px; }
+  .cb .cb-btn { height: 56px; padding: 0 12px; }
+  .cb-panel { width: calc(100vw - 32px); height: min(560px, calc(100dvh - 90px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cb *, .cb { animation: none !important; transition: none !important; }
+}
