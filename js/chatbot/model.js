@@ -8,7 +8,7 @@ const ChatModel = (() => {
   // ── Réglages ──────────────────────────────────────────────
   // En ligne : colle ici l'adresse du Worker Cloudflare.
   // Tant qu'elle est vide, le bouton reste caché sur le vrai site.
-  const API_EN_LIGNE = "https://mohamedamineallet.workers.dev";
+  const API_EN_LIGNE = "https://portfolio-chatbot.mohamedamineallet.workers.dev";
   const API_LOCALE   = "http://localhost:8787";
   const DELAI_MS     = 40000;
   const PROJETS      = ["drone", "budgets", "minimoodle"];
